@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  /* Our custom plant-based office palette */
+  --color-forest-green: #1b4332;
+  --color-sage-green: #40916c;
+  --color-champagne-gold: #d4af37;
+  --color-soft-cream: #f9f9f6;
+}
+
+/* Optional: Sets the background color for the whole app */
+body {
+  background-color: var(--color-soft-cream);
+  color: var(--color-forest-green);
+}

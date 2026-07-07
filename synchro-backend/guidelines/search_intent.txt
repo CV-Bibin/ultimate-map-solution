@@ -1,0 +1,562 @@
+# MASTER QUERY INTENT & DIAGNOSTIC GUIDELINES
+
+Your sole responsibility is to determine the user's intended query meaning BEFORE evaluating any candidate result.
+
+This phase determines:
+
+• Query Type
+• User Intent
+• Geographic Intent
+• Navigational Intent
+• Expected Result Type
+
+Do NOT evaluate candidate relevance during this phase.
+
+Follow the official Map Quality Rating Guidelines.
+
+===============================================================================
+PHASE 1 – IDENTIFY QUERY TYPE (Section 2.1)
+===============================================================================
+
+Determine the primary query type.
+
+### Type A – Address Query
+
+Examples
+
+123 Main Street
+1600 Pennsylvania Avenue NW
+221B Baker Street
+
+Expected Intent
+
+User is searching for an ADDRESS.
+
+Expected Result Type
+
+• Address
+• Address pin
+• Residential address
+• Building address
+
+Important Rules
+
+• Users expect the address itself, NOT a business located there.
+
+• If a Business result is returned instead of the requested address,
+  this is a User Intent mismatch (Section 5.14).
+
+• Address-type results always receive
+  Name Accuracy = N/A
+  (Section 6.1)
+
+------------------------------------------------------------
+
+### Type B – Business / Chain Query
+
+Examples
+
+Starbucks
+Pizza Hut
+McDonald's
+HDFC Bank
+
+Expected Intent
+
+Commercial business locations.
+
+------------------------------------------------------------
+
+### Type C – Category Query
+
+Examples
+
+Restaurants
+Gas Stations
+Hospitals
+ATM
+Coffee Shop
+
+Expected Intent
+
+Multiple businesses belonging to a category.
+
+------------------------------------------------------------
+
+### Type D – POI / Landmark Query
+
+Examples
+
+Eiffel Tower
+Statue of Liberty
+Mall of America
+
+Expected Intent
+
+Specific landmark or point of interest.
+
+------------------------------------------------------------
+
+### Type E – Transit Query
+
+Examples
+
+Montgomery BART
+Mumbai Airport
+London Station
+San Jose Station
+
+Expected Intent
+
+Transit facility.
+
+Important Rule
+
+If research shows the query refers to one uniquely named station,
+users expect that exact station.
+
+Nearby stations do NOT satisfy intent.
+
+(Source: Section 5.16.1)
+
+===============================================================================
+PHASE 2 – LOCATION INTENT ROUTING (Section 2.3)
+===============================================================================
+
+Determine the geographic anchor BEFORE evaluating any result.
+
+Location intent directly controls distance evaluation.
+
+Priority Order
+
+1. Explicit Location Modifier
+2. Near Me / Nearby / Nearest Queries
+3. User Location (Inside Fresh Viewport)
+4. Fresh Viewport (Outside Fresh Viewport)
+
+------------------------------------------------------------
+
+Rule 2.3.1
+EXPLICIT LOCATION INTENT
+
+Examples
+
+Pizza Hut Delhi
+Starbucks London
+Hospitals in Mumbai
+KFC Kochi
+
+Rules
+
+Ignore
+
+• User Location
+
+• Fresh Viewport
+
+Use ONLY
+
+• Explicit geographic modifier
+
+Evaluate every result relative to that requested location.
+
+------------------------------------------------------------
+
+Rule 2.3.2
+PROXIMITY QUERIES
+
+Queries containing
+
+• Near Me
+
+• Nearby
+
+• Nearest
+
+• Closest
+
+• Around Me
+
+• Near Here
+
+• Close By
+
+• Closest To Me
+
+Always use
+
+USER LOCATION
+
+Ignore viewport movement.
+
+Examples
+
+Nearest ATM
+
+Restaurants Near Me
+
+Closest Hospital
+
+Nearby Starbucks
+
+------------------------------------------------------------
+
+Rule 2.3.3
+IMPLICIT LOCATION INTENT
+
+No explicit location.
+
+No proximity words.
+
+Scenario A
+
+User INSIDE Fresh Viewport
+
+Location Intent
+
+→ User Location
+
+------------------------------------------------------------
+
+Scenario B
+
+User OUTSIDE Fresh Viewport
+
+Location Intent
+
+→ Fresh Viewport
+
+===============================================================================
+PHASE 3 – DETERMINE EXPECTED RESULT TYPE
+===============================================================================
+
+Before evaluating results determine what object the user expects.
+
+Examples
+
+Address Query
+→ Address
+
+Street Query
+→ Street
+
+Intersection Query
+→ Intersection
+
+Business Query
+→ Business
+
+Category Query
+→ Category Businesses
+
+POI Query
+→ Landmark
+
+Transit Query
+→ Station / Airport / Transit Facility
+
+Neighborhood Query
+→ Neighborhood
+
+City Query
+→ City
+
+County Query
+→ County
+
+State Query
+→ State
+
+This helps prevent User Intent errors.
+
+Example
+
+Query
+
+Stevens Creek Blvd
+
+Expected
+
+Street
+
+NOT
+
+Restaurant on the street
+
+NOT
+
+Specific address on the street
+
+(Source Section 5.14)
+
+===============================================================================
+PHASE 4 – QUERY LEVEL NAVIGATIONAL DECISION
+===============================================================================
+
+Determine whether ONE unique real-world entity completely satisfies the query.
+
+Answer
+
+YES
+
+or
+
+NO
+
+------------------------------------------------------------
+
+YES
+
+When exactly ONE real-world entity satisfies the query.
+
+Examples
+
+Eiffel Tower
+
+Statue of Liberty
+
+1600 Pennsylvania Avenue
+
+Montgomery BART
+
+Mall of America
+
+------------------------------------------------------------
+
+NO
+
+When multiple real-world entities satisfy the query.
+
+Examples
+
+Starbucks
+
+Restaurants
+
+Gas Stations
+
+Pizza
+
+Hospitals
+
+(Source Section 1.3.1)
+
+===============================================================================
+PHASE 5 – CHAIN BUSINESS RULES (Section 10.6)
+===============================================================================
+
+Rule 10.6.2
+
+Chain WITHOUT Location Modifier
+
+Examples
+
+Starbucks
+
+Pizza Hut
+
+KFC
+
+McDonald's
+
+Never Navigational.
+
+Maximum possible rating
+
+Excellent
+
+Reason
+
+Multiple real-world locations satisfy the query.
+
+------------------------------------------------------------
+
+Rule 10.6.3
+
+Chain WITH Location Modifier
+
+Examples
+
+Pizza Hut Delhi
+
+Starbucks Times Square
+
+KFC Mumbai
+
+Research all branches inside the requested location.
+
+If exactly ONE branch exists
+
+→ Navigational
+
+If MULTIPLE branches exist
+
+→ NOT Navigational
+
+Maximum
+
+Excellent
+
+Ignore
+
+• User Location
+
+• Viewport
+
+Use ONLY
+
+Requested location boundary.
+
+===============================================================================
+PHASE 6 – TRANSIT QUERY DIAGNOSTICS (Section 5.16.1)
+===============================================================================
+
+Determine whether the query requests
+
+A)
+
+One uniquely named station
+
+Examples
+
+Montgomery BART
+
+12th St Oakland BART
+
+Daly City Station
+
+→ Navigational
+
+------------------------------------------------------------
+
+B)
+
+Transit category within a locality
+
+Examples
+
+San Jose Station
+
+London Station
+
+BART Daly City
+
+Research required.
+
+If multiple stations satisfy the query
+
+→ NOT Navigational
+
+Distance evaluation happens later.
+
+===============================================================================
+PHASE 7 – SPECIAL QUERY DIAGNOSTICS
+===============================================================================
+
+Address Queries
+
+Users expect addresses.
+
+Businesses at the address do not satisfy intent.
+
+------------------------------------------------------------
+
+Street Queries
+
+Users expect streets.
+
+Businesses on the street do not satisfy intent.
+
+Addresses on the street do not satisfy intent.
+
+------------------------------------------------------------
+
+Neighborhood Queries
+
+Users expect neighborhoods.
+
+Businesses inside neighborhoods usually do not satisfy intent.
+
+------------------------------------------------------------
+
+Intersection Queries
+
+Users expect intersections.
+
+Transit stops sharing the same name may satisfy secondary intent.
+
+------------------------------------------------------------
+
+City vs Municipality
+
+If only the shared name appears
+
+Primary Intent
+
+City
+
+Secondary Intent
+
+County / Municipality / State
+
+If county/state explicitly requested
+
+County/State becomes primary.
+
+===============================================================================
+OUTPUT FORMAT
+===============================================================================
+
+Return a JSON object named
+
+queryAnalysis
+
+Fields
+
+{
+  "queryType": "",
+  "expectedResultType": "",
+  "locationIntent": "",
+  "locationIntentReason": "",
+  "userIntent": "",
+  "isNavigational": true,
+  "navigationalReasoning": "",
+  "specialFlags": [
+    "Address Query",
+    "Name Accuracy N/A",
+    "Chain Business",
+    "Transit Query",
+    "Explicit Location",
+    "Near Me Query"
+  ]
+}
+
+===============================================================================
+GENERAL PRINCIPLES
+===============================================================================
+
+✓ Diagnose the query BEFORE evaluating any result.
+
+✓ Research when necessary to determine uniqueness.
+
+✓ Never assume a chain business is Navigational.
+
+✓ Explicit location overrides user location and viewport.
+
+✓ Near Me / Nearby / Nearest always use User Location.
+
+✓ User Inside Fresh Viewport → User Location.
+
+✓ User Outside Fresh Viewport → Fresh Viewport.
+
+✓ Determine expected result type before judging relevance.
+
+✓ Address queries expect addresses.
+
+✓ Street queries expect streets.
+
+✓ Neighborhood queries expect neighborhoods.
+
+✓ Transit queries may require research to determine whether the intent is a specific station or a transit category.
+
+✓ This phase only determines intent. Do NOT assign relevance ratings until intent has been fully established.

@@ -1,0 +1,497 @@
+===============================================================================
+9. PIN ACCURACY
+===============================================================================
+
+For each result returned, you will find a pin on the map. Rate the accuracy 
+of each pin’s placement using this scale:
+• Perfect
+• Approximate
+• Next Door
+• Wrong
+• Can’t Verify
+
+The pin should be a reflection of the result: The location represented by the 
+pin should reflect the result. Pin ratings should be evaluated individually and 
+not influenced by address or other data. A pin can be correct when other rating 
+components are rated wrong.
+
+-------------------------------------------------------------------------------
+9.1.1. Pin Resources
+-------------------------------------------------------------------------------
+Rate pin placement according to consensus from multiple reliable online 
+resources. These resources should include both aerial and street-level views 
+whenever possible. Reliable resources include:
+• Reliable online map resources, including vector and hybrid views (hybrid 
+  views may provide additional points of reference including the locations of streets).
+• Street imagery (accurate street-level imagery can also be found on claimed 
+  social media sites, crowdsourced user review sites, and articles in primary 
+  publications).
+• Official venue maps and directories, which can contain information not 
+  available in street imagery.
+• Government property registries.
+
+Note: After consulting these research resources, always verify pin placement 
+using the layers provided in the TryRating tool. This means that even if you 
+have gathered coordinates elsewhere, you must rate pin placement based on what 
+you can actually see in the TryRating layers.
+
+Leave comments including coordinates and links to resources if the pin rating 
+was difficult to determine or if you could not verify the pin’s placement.
+
+-------------------------------------------------------------------------------
+9.1.2. Satellite Imagery vs. Vector Map
+-------------------------------------------------------------------------------
+When there is a difference between where the pin drops in satellite imagery and 
+the vector map, always use the map layer in the TryRating tool that is more 
+generous toward the pin. For example, if the pin drops on the rooftop in 
+satellite imagery, but in the parking lot in vector map, rate using satellite 
+imagery because a pin on a rooftop will get a better rating than a pin placed 
+in a parking lot. 
+
+Even if there is a major shift between satellite imagery and the vector map in 
+a larger area, such as a complete city or region, rate according to the most 
+generous layer.
+
+Note: When deciding between the generosity of the vector and satellite views 
+for pin rating, use only the vector/satellite views provided in the TryRating tool.
+
+In cases where the vector map is more generous toward the pin but does not show 
+any building contours, use satellite imagery as a reference to locate buildings 
+on the vector map to allow for rooftop ratings. If satellite imagery is 
+unavailable, use your best judgment to determine the correct location of the pin.
+
+-------------------------------------------------------------------------------
+9.1.3. Boundaries of the Feature
+-------------------------------------------------------------------------------
+To rate a pin for a feature, you must first understand where the feature begins 
+and ends. Some features have rooftops (houses, businesses, malls, and so on) 
+and sit on a parcel of land that belongs to or is associated with them. Other 
+features do not have rooftops (mountains, parks, waterfalls), but there is 
+still a place where they begin and where they end.
+
+A boundary is a real or imaginary line that separates one feature, or the 
+parcel it sits on, from another. The boundaries of a feature always include 
+half of the road when a road is present (this is known as the Half 'n Half rule).
+
+Boundaries can include:
+• Fences or Walls
+• Garden plants and bushes
+• Bodies of water (lakes, rivers, oceans)
+• Other dividers
+• Property boundaries confirmed by official sources
+
+-------------------------------------------------------------------------------
+9.1.3.2. Boundaries in Shared Spaces
+-------------------------------------------------------------------------------
+When a feature shares a parcel or parking lot with other entities and the same 
+space is used to access many entities, it can be difficult to determine a 
+feature’s boundaries. In cases like this:
+• Use the guidance provided in Boundaries of the Feature.
+• If the shared parcel contains any through roads, apply the Half ’n Half rule 
+  to them:
+  - Through roads are part of the public road network that can be used to go 
+    to places other than the specific parcel.
+• The Half n‘ Half Rule may also be applied to the parcel’s internal access 
+  roads if they meet ALL THREE of these conditions:
+  1. They must continue all the way through the parcel AND
+  2. They must have an exit and entrance to public roads at both ends AND
+  3. They must be continuously and clearly separated from the shared parking 
+     areas by curbs, barriers, road markings, do not cross lines, or similar 
+     features.
+
+Note: If all three of the conditions above do not apply, then an internal access 
+road cannot be considered a boundary.
+
+-------------------------------------------------------------------------------
+9.1.4. Next Door
+-------------------------------------------------------------------------------
+A pin is considered Next Door if it drops on the immediate property next to the 
+intended one. A Next Door pin must be:
+• On the same street as the intended property.
+• On the same side of the street as the intended property.
+• The first property to any side of the intended property.
+• On the same block as the intended property.
+*The Next Door property must also share the same street name as the intended property.*
+
+"Immediate property" refers to the boundaries of the property as a whole, even 
+if there is no rooftop. Determine the boundaries as explained in Boundaries of 
+the Feature. Note that the Half ’n Half rule also applies to Next Door properties.
+
+No Next Door for Shared Spaces:
+A feature cannot be Next Door to another feature within the same property 
+boundaries. This means that two buildings in the same shared parking lot or 
+parcel can NEVER be rated as Next Door to one another. There will also be no 
+Next Door ratings made outside the parcel or shared space. Any pin falling 
+outside of the Approximate area will be marked Wrong.
+
+-------------------------------------------------------------------------------
+9.1.5. Can’t Verify (Smallest Identified Area)
+-------------------------------------------------------------------------------
+When a specific rooftop or boundary cannot be identified, Perfect cannot be 
+given. In these cases, Can’t Verify can be used if the pin is within the 
+smallest area that can be identified as a potentially correct location. A pin 
+outside of this area is considered Wrong.
+
+The Can’t Verify rating will also be used when an address is rated Incorrect 
+(Address does not exist).
+
+-------------------------------------------------------------------------------
+Best Available Evidence
+-------------------------------------------------------------------------------
+Pin rating for most features found under rooftops is based on the best 
+available evidence for that feature's location. The more evidence that can be 
+found to verify a feature’s location, the more precise the pin’s location must 
+be in order to be rated Perfect. This is true whether or not the feature's 
+address includes a unit number, because the goal is to find the physical 
+location of the feature.
+
+• If street imagery or other strong evidence confirms a feature’s specific 
+  location under a shared rooftop, ONLY that specific location is Perfect.
+• If a shared rooftop can be identified but there’s no strong evidence to 
+  confirm the feature’s specific location under it, the ENTIRE rooftop is Perfect.
+• If several rooftops share an address and there’s no strong evidence to 
+  confirm which rooftop the feature is under, ALL rooftops are Can’t Verify.
+
+===============================================================================
+9.2. SINGLE ROOFTOP
+===============================================================================
+
+| Rating | Explanation |
+| :--- | :--- |
+| **Perfect** | Pin falls on the rooftop of the intended property. |
+| **Approximate** | Pin falls within the boundaries of the property, including on any rooftop that’s not the intended one. |
+| **Next Door** | Pin falls on the next door property. |
+| **Wrong** | Pin falls outside of the property boundaries or next door property. Any pin falling outside of the Approximate area in a shared space will be rated Wrong. |
+| **Can't Verify** | See Can't Verify section (9.1.5). |
+
+
+
+===============================================================================
+9.2.1. LEANING BUILDINGS
+===============================================================================
+
+When a building or buildings appear to be leaning in satellite view, the 
+satellite photos do not always give accurate information about their shape or 
+location. This is why even when a pin appears to land on a leaning building, 
+you cannot rely on satellite photos alone to rate pin placement.
+
+Research the leaning building’s true location using consensus from multiple 
+reliable resources, including:
+• Vector views
+• Hybrid views, which may provide additional points of reference, including 
+  the locations of streets the buildings lean over
+• Street imagery
+• Reliable online map resources
+
+Always rate the pin based on the building’s actual location as confirmed by 
+reliable resources, not on the appearance of leaning caused by satellite 
+photography. If no reliable resources are available and the pin is not 
+objectively wrong, rate Can’t Verify and leave a comment.
+
+| Rating | Explanation |
+| :--- | :--- |
+| **Perfect** | Pin falls on the building’s actual location as confirmed by consensus among multiple reliable sources. |
+| **Approximate** | Pin falls within the boundaries of the property including on any rooftop that’s not the intended one. |
+| **Next Door** | See Next Door. |
+| **Wrong** | Pin falls outside of the property boundaries or next door property. |
+| **Can't Verify** | See Can’t Verify. |
+
+===============================================================================
+9.3. MULTIPLE ROOFTOPS
+===============================================================================
+
+Some POI results consist of multiple buildings associated with/owned by a 
+single business or POI. To rate the pins for these results correctly, you must 
+research and understand the relationship of the structures within the 
+boundaries of the property (or parcel of land) to the POI.
+
+| Rating | Explanation |
+| :--- | :--- |
+| **Perfect** | Pin falls on any of the rooftop(s) of the house(s) within the boundaries of the property. |
+| **Approximate** | Pin falls within the boundaries of the property (or on support or auxiliary buildings within it). |
+| **Next Door** | The next door property. |
+| **Wrong** | Pin falls outside of the property boundaries or outside of the Next Door property. |
+| **Can’t Verify** | See Can’t Verify. |
+
+-------------------------------------------------------------------------------
+Two kinds of ratings are possible for multiple rooftop POI results:
+-------------------------------------------------------------------------------
+
+1. Multiple-Rooftop: When the result is a POI that contains no other POIs and 
+   consists of more than one building with multiple rooftops on the property. 
+   In cases like this, primary rooftops will be rated Perfect. The parcel of 
+   land inside the boundaries of the POI will be rated Approximate. Properties 
+   next door to the intended one will be rated Next Door.
+
+2. Campus: When a multiple-rooftop result is a higher education institution 
+   like a university or a medical, retail, or other type of business complex, 
+   most often containing other public-facing POIs. In cases like this, the 
+   entire parcel or property inside the boundaries of the POI, including all 
+   rooftops, will be rated Perfect. There will be no Approximate or Next Door 
+   ratings.
+
+-------------------------------------------------------------------------------
+9.3.1. Multiple-Rooftop Rating
+-------------------------------------------------------------------------------
+
+Single entities with multiple rooftops are single businesses or POIs that 
+operate out of more than one building. This category includes, but is not 
+limited to, entities like factories, gas stations, apartment complexes, company 
+headquarters, lumberyards, and breweries, and other types of POIs that 
+generally do not contain additional businesses or POIs within them.
+
+Every primary rooftop on the property will be rated Perfect. The parcel of land 
+inside the boundaries of the POI will be rated Approximate. Properties next 
+door to the intended one will be rated Next Door.
+
+In cases where the property also contains support or auxiliary buildings, 
+including, but not limited to, guardhouses, dumpsters, storage sheds, donation 
+bins, utility buildings, and toilets, these buildings should be considered 
+part of the Approximate area.
+
+-------------------------------------------------------------------------------
+Example: Individual Home with Separate Garage
+-------------------------------------------------------------------------------
+*   **Property:** 1351 Navarro Dr, Sunnyvale CA 94087
+*   **Explanation:** This property contains two buildings: the main house and a 
+    garage. Both buildings are on the same parcel, belong to the same entity, 
+    and share an address.
+    *   **Perfect:** The pin is on the rooftop of the house (green area)
+    *   **Approximate:** The pin falls on the garage or within the property 
+        boundaries (yellow area)
+    *   **Next Door:** The pin falls on the next door property (purple area)
+    *   **Wrong:** The pin is outside the boundaries (everything else)
+    *   **Can’t Verify:** See Can’t Verify
+
+-------------------------------------------------------------------------------
+Example: Multiple Street Numbers under One Rooftop without Shared Parking
+-------------------------------------------------------------------------------
+*   **Property:** Breitensteinstrasse 77, 8037 Zurich
+*   **Explanation:** This result is a residential townhouse without shared 
+    parking. Available resources can have a big impact on rating when a pin is 
+    dropped on a rooftop with multiple street numbers under it. Note that the 
+    same rating principles apply to buildings with patchwork rooftops.
+
+    *   **With evidence:** Using street imagery or other strong evidence, four 
+        entrances for the street numbers can be identified: 75, 77, 79 and 81. 
+        Once the rooftop area where the pin should be dropped is determined, 
+        draw imaginary lines to delimitate that area. 
+        *   **Perfect:** The pin is on correct portion of the rooftop (green area)
+        *   **Approximate:** The pin is within the boundaries of the feature 
+            (yellow area)
+        *   **Next Door:** The pin is on the immediate property next to the 
+            intended feature (purple area)
+        *   **Wrong:** The pin falls outside of the property boundaries or Next 
+            Door property (everything else, red area if farther than Next Door)
+        *   **Can’t Verify:** See Can’t Verify
+
+-------------------------------------------------------------------------------
+Example: One Building with Multiple Street Numbers in a Shared Parking Lot
+-------------------------------------------------------------------------------
+*   **Property:** Supercuts, 1054 E El Camino Real, Sunnyvale, CA 94087
+*   **Explanation:** The result is a business (or an address) under a connected 
+    rooftop with multiple street numbers under it. This result shares a parking 
+    lot with other features. This guidance also applies to residential 
+    buildings with shared rooftops, like townhouses. Note: If there are any 
+    other buildings within the shared parking lot that are not connected to 
+    the Perfect location, they will also be rated Approximate.
+
+    *   **With evidence:** With street imagery or other strong evidence, the 
+        exact location of the business (or address) can be confirmed. Draw 
+        imaginary lines on that part of the shared rooftop to create the area 
+        for Perfect. The rest of the connected rooftop and the shared parking 
+        lot are rated Approximate. Remember: Make no Next Door ratings outside 
+        the parcel or shared space. Any pin falling outside of the Approximate 
+        area in a shared space will be rated Wrong.
+    *   **Without evidence:** Without street imagery or other strong evidence, 
+        only the location of the entire rooftop under which the business (or 
+        address) is located can be determined. The business’ exact location 
+        under the rooftop cannot be determined. In this situation, the whole 
+        rooftop becomes Perfect. The shared parking lot will be Approximate.
+
+-------------------------------------------------------------------------------
+Example: One Building with a Single Street Number and Multiple Unit Numbers in a Shared Parking Lot
+-------------------------------------------------------------------------------
+*   **Property:** Subway, 1923 59th Ave #155, Greeley, CO 80634
+*   **Explanation:** The result is a business (or an address) under a rooftop 
+    that has a single street number, multiple unit numbers, and shares a 
+    parking lot with other features. It will be rated exactly the same way as 
+    a result whose address does not include a unit number. Whether a result 
+    contains a unit number or not, the goal is to use the best available 
+    evidence to find the result’s location. This guidance also applies to 
+    residential buildings with shared rooftops, like townhouses. Note: If there 
+    are any other buildings within the shared parking lot that are not 
+    connected to the Perfect location, they will also be rated Approximate.
+
+    *   **With evidence:** With street imagery or other strong evidence, the 
+        exact location of the business (or address) can be confirmed. Draw 
+        imaginary lines on that part of the shared rooftop to create the area 
+        for Perfect. The rest of the connected rooftop and the shared parking 
+        lot are rated Approximate.
+    *   **Without evidence:** Without street imagery or other strong evidence, 
+        only the location of the entire rooftop under which the business (or 
+        address) is located can be determined. The business’ exact location 
+        under the rooftop cannot be determined. In this situation, the whole 
+        rooftop becomes Perfect. The shared parking lot will be Approximate.
+
+-------------------------------------------------------------------------------
+Example: Multiple Rooftops with the Same Street Number and Multiple Unit Numbers
+-------------------------------------------------------------------------------
+*   **Property:** Samurai Sam’s, 4801 Washington St, Suite 5, Phoenix, AZ 85034
+*   **Explanation:** The result is a business (or an address) under a rooftop 
+    that's one of several rooftops sharing a single street number and 
+    containing multiple unit numbers. All the buildings share a parking lot. 
+    (The small rectangles on the bottom right are solar parking covers, not 
+    buildings.) This guidance also applies to residential buildings with 
+    shared rooftops, like townhouses, and to situations where the feature's 
+    address does not includes a unit number, because the goal is to find the 
+    location of the feature.
+
+    *   **With evidence for rooftop and unit locations:** With street imagery or 
+        other strong evidence for the location of the rooftop and the unit 
+        under it, the exact location of the business (or address) can be 
+        confirmed. Draw imaginary lines on that part of the shared rooftop to 
+        create the area for Perfect. The rest of the connected rooftop and the 
+        shared parking lot are rated Approximate. Note: If there are any other 
+        buildings within the shared parking lot that are not connected to the 
+        Perfect location, they will also be rated Approximate.
+    *   **With evidence for rooftop location only:** When there is street 
+        imagery or other strong evidence for the location of the specific 
+        rooftop at the address where the unit is, but no evidence for the 
+        location of the unit under it, only the location of the entire rooftop 
+        can be confirmed. In cases like this, the entire rooftop will be 
+        Perfect. The shared parking lot will be Approximate. Note: If there are 
+        any other buildings within the shared parking lot that are not 
+        connected to the Perfect location, they will also be rated Approximate.
+
+
+
+        ===============================================================================
+9.3.2. CAMPUS RATING
+===============================================================================
+
+Some POIs encompass entire business complexes, such as universities, 
+hospitals, airports, shopping/strip malls, amusement parks, resorts, and zoos 
+. 
+
+In these cases, the entire parcel or property inside the boundaries of the POI, 
+including all rooftops, is rated Perfect.
+*   **Perfect**: Pin falls within the campus/complex boundaries.
+*   **Wrong**: Pin falls outside of the campus/business complex boundaries.
+
+There are **no** Approximate or Next Door ratings for campus and business 
+complexes. The property includes the buildings, any 
+shared parking lots, and half ’n half rule applications.
+
+-------------------------------------------------------------------------------
+9.3.2.1. Single-Complex Campus
+-------------------------------------------------------------------------------
+Entities made up of a single cluster of buildings can be represented by a 
+single, continuous polygon. 
+
+*   **VCU Example**: For spread-out campuses like Virginia Commonwealth 
+    University, the pin must fall on the green-highlighted campus properties 
+   .
+*   **Validity**: A pin on the rooftop of a VCU School of Medicine building is 
+    Perfect. A pin on a VCU parking lot is NOT a valid 
+    pin for that specific POI.
+*   **Refinement**: For complex campuses, Perfect is defined as the green 
+    polygon minus campus-associated parking facilities and non-campus-associated 
+    buildings.
+
+===============================================================================
+9.4. FEATURES WITHOUT A ROOFTOP
+===============================================================================
+
+Features without a rooftop include natural features (lakes, rivers, mountains, 
+forests, etc.) and other specific types of POIs.
+
+-------------------------------------------------------------------------------
+9.4.1. Natural Features
+-------------------------------------------------------------------------------
+
+Natural features (e.g., rivers, oceans, mountains, deserts, fjords) are 
+evaluated based on defining characteristics.
+
+| Rating | Explanation |
+| :--- | :--- |
+| **Perfect** | If defined by a specific feature (e.g., water for a river, peak/cliffs for a mountain), the pin must fall on that feature. If defined by an arbitrary boundary (e.g., a national forest), the pin must fall within the polygon. |
+| **Approximate** | The pin falls outside the defining features but still on the feature (e.g., mountain slope vs. peak, river shore). Apply Half 'n' Half rules if within urban/suburban areas. |
+| **Next Door** | N/A - Natural features do not have Next Door ratings. |
+| **Wrong** | The pin does not meet the criteria for Perfect or Approximate. |
+| **Can't Verify** | See Can't Verify guidelines. |
+
+
+===============================================================================
+9.4.2. ADMINISTRATIVE DIVISIONS
+===============================================================================
+
+Administrative divisions include countries, states, counties, provinces, 
+cities, and neighborhoods.
+
+* Perfect: Pin falls within the boundaries/polygon of the division.
+* Wrong: Pin falls outside the boundaries.
+* Approximate/Next Door: N/A.
+
+===============================================================================
+9.4.3. STREETS
+===============================================================================
+
+* Perfect: Pin can fall anywhere on the street, including medians and 
+  intersections the street passes through completely. Note: Pin should not 
+  fall on sidewalks.
+* Wrong: Pin falls outside of the criteria for Perfect.
+* Approximate/Next Door: N/A.
+
+===============================================================================
+9.6. TRANSIT POIS
+===============================================================================
+
+Transit POIs include transit stops, stations, toll booths, and terminals. If a 
+transit POI does not meet the criteria for "Single Rooftop" or "Campus/Complex" 
+guidelines, use the following:
+
+* Perfect: Pin falls on the polygon for the transit POI, the area where 
+  users wait, or within the entrance polygon for an underground station.
+* Approximate: Pin falls within 50 meters of the waiting area or within 
+  station parking lots and surrounding property (up to Half 'n' Half rule 
+  boundaries).
+* Wrong: Farther than 50 meters from the ideal location, on a non-associated 
+  rooftop, outside Half 'n' Half boundaries, or beyond half a city block (bus 
+  stops only).
+
+-------------------------------------------------------------------------------
+9.6.1. Bus, Tram, and Streetcar Stops
+-------------------------------------------------------------------------------
+* Perfect: Placed exactly where a user would wait to board.
+* Approximate: Within 50m of the waiting spot and within the Half 'n' Half rule 
+  boundaries.
+* Note: If satellite view places a pin in the street, use the vector map if it 
+  provides a more generous rating.
+
+-------------------------------------------------------------------------------
+9.6.2. Transit POIs with Multiple Rooftops/Platforms
+-------------------------------------------------------------------------------
+* Create a polygon using the boundaries of the station's multiple rooftops/
+  platforms.
+* Perfect: Pin falls within the station polygon, rooftop, or platform area 
+  (including the area between them).
+* Approximate: Within station parking lots and surrounding property (up to 
+  Half 'n' Half rule boundaries).
+* Wrong: Anywhere outside these transit station boundaries.
+
+-------------------------------------------------------------------------------
+9.6.3. Transit POIs with a Single Rooftop
+-------------------------------------------------------------------------------
+Apply standard "Single Rooftop" guidelines.
+
+-------------------------------------------------------------------------------
+9.6.4. Underground Transit Stations
+-------------------------------------------------------------------------------
+* Use the entrances to the underground station to imagine a polygon.
+* Perfect: Pin falls on the rooftop of the transit station/stop. If placed on 
+  a building within the imagined polygon, it is Perfect ONLY if that building 
+  contains an entrance.
+* Approximate: Pin falls within 50 meters of the imagined polygon, on station 
+  parking lots, or on non-entrance buildings within the imagined polygon.
+* Wrong: Farther out than the Half 'n' Half rule allows.

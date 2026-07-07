@@ -1,0 +1,285 @@
+.n .
+..
+Introduction
+In our recent quality review, it came to our attention that many analysts have
+been doing many mistakes that we consider now to be common issues in your
+market.
+Please take time to review this document as it will help you improve your quality.
+If anything is unclear or you need further support, please don’t hesitate to
+contact us on our mapping portal https://homeworker.custhelp.com and we will
+get back to you.
+
+.n .
+..
+Example 1
+Query: malad w
+Viewport age: Fresh
+Viewpoint centre: 18.98696248188791, 72.82841276755431
+User location: 19.004167696153615, 72.81794142427263
+Result 1
+Malad West
+Mumbai, Maharashtra, India
+Type: Address
+Lat, Long 19.192049270923693, 72.81030188253119
+Relevance: Excellent
+As Per GL 4.3.1 and 4.1.1 This suggestion matches the query string, and a Prominent Sub locality,
+therefore rated as Excellent.
+Result 2
+Malad East
+Malad East, Mumbai, Maharashtra, India
+Type: Address
+Lat, Long 19.192049270923693, 72.81030188253119
+Relevance: Bad
+The user has entered a second token as 'w'. It does not match with suggestion title. Since the
+second token is important, even though it is very close to the FVP rated as Bad.
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Example 2
+Query: Mand
+Viewport Age: Fresh
+Viewport Lat,Lng: 28.07396732, 74.9216348
+User Location: 28.16333186, 75.3826254
+Result 1
+Mandawa
+Mandawa, Rajasthan 333704
+Type: Address
+Lat,Lng: 28.05288785, 75.1495309
+Relevance: Excellent
+The result is very prominent and closest to the fresh viewport. It should be rated as Excellent
+according to the Guidelines Section 1.2.2.
+Result 2
+Mandawara
+Mandawara, Rajasthan 341533
+Type: Address
+Lat,Lng: 28.05288785, 75.1495309
+Relevance: Acceptable
+The result is very far from the viewport with such low prominence and should be demoted for
+distance. A rating of Acceptable/Bad will be appropriate according to Guidelines Section 4.3.
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Result 3
+Mandawara
+Mandawara, Rajasthan 325204
+Type: Address
+Lat,Lng: 25.38608779, 76.1688389
+Relevance: Bad
+The result is too far from the FVP and very unlikely to be the user intent due to its low prominence
+and greater distance. It will be rated as Bad according to Guidelines Section 4.3.
+Example 3
+Query: Mumbai
+Viewport age: Fresh
+Viewpoint centre: 18.465450575507777, 73.78473741265023
+User location: 18.483685822072307, 73.98386459636734
+Result 1
+Mumbai Pune Expressway
+Lonavla, Maharashtra, India
+Type: Address
+Lat, Long 18.7693286859155, 73.40433582349463
+Distance from VP: 52 Km
+Distance from User: 69.2 Km
+Relevance: Acceptable
+As per GL 4.3.1 and 4.1.1 the suggestion title matches with query string. But as we can see the
+Suggestion has moderate prominence and also very far from the FVP. As we refer to
+Distance/prominence table in the Guidelines, the appropriate rating should be Acceptable.
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Result 2
+Mumbai Pune Bypass Road
+Warje, Pune
+Type: Address
+Lat, Long 18.485831674278888, 73.79800612848496
+Distance from VP: 2.63 Km
+Distance from User: 21 Km
+Relevance: Excellent
+As per GL 4.3.1 and 4.1.1 the suggestion title matches with query string. Although the result is low
+prominence, it is very close to FVP. Thus, appropriate rating for this suggestion will be Excellent.
+Example 4
+Query: Ahmedabad
+Viewport age: Stale
+User location: 23.169031530748722, 72.58431354014459
+Result 1
+Ahmedabad
+Gujarat, India
+Type: Address
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 16.61 Km
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Relevance: Excellent
+The suggestion is very well known and prominent locality. It should be considered Primary intent
+for the locality. Rating should be Excellent (GL 4.3.3).
+Result 2
+Ahmedabad Railway Station
+Kalupur, Ahmedabad
+Type: Business
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 15.83 Km
+Relevance: Good
+The suggestion is not as primary as Locality Ahmedabad but is most prominent traint station for the
+city of Ahmedabad and Potentially satisfy the secondary user intent. There the relevance rating
+should be Good (User Intent) (GL- 4.1.2 and 4.2).
+Result 3
+Ahmedabad University
+Commerce Six Road,
+Navarangpura,
+Ahmedabad.
+Type: Business
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 14.92 Km
+Relevance: Good/Acceptable
+As we are not sure if the query string is complete or incomplete. The user may add next token to
+the query string. Also, suggestion is moderately prominent and far from the user location. When we
+research in real world, we can see other prominent results which match the query string are
+present near user location. Thus, we can apply rating of Good/Acceptable (Distance/Prominence)
+for this result (GL4.3.3).
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Example 5
+Query: Vas
+Viewport age: Stale
+User location: 23.169031530748722, 72.58431354014459
+Result 1
+Vastral
+Ahmedabad
+Type: Address
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 5.35 Km
+Relevance: Excellent
+This suggestion is highly prominent Sub locality within Ahmedabad and closest to the user. This
+suggestion is most likely Intent for query string. Thus considered a prominence match. Therefore
+rated as Excellent.
+Result 2
+Vastrapur
+Ahmedabad
+Type: Address
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 12.33 Km
+Relevance: Good
+This suggestion is also highly prominent sub locality within the Ahmedabad city, but further away
+from the user location. This demoted to Good for distance/prominence issue.
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+Result 3
+Vastral Road
+Gujarat, India
+Type: Address
+Lat, Long 23.019280235892296, 72.58170781130757
+Distance from User: 6 Km
+Relevance: Good
+Although this suggestion is low prominence road but considerably closer to user, potential match.
+Thus, should be demoted to Good for distance/prominence.
+Example 6
+Query: Starbucks banas
+Viewport age: Fresh
+Viewpoint centre: 12.928651990889199, 77.52364245540304
+User location: 12.923734076773709, 77.5504299977323
+Result 1
+Starbucks Coffee
+804 Avenue, No. 45,GF, 9th Main Rd, 4th Block, Jayanagar, Bengaluru
+Type: Business
+Lat, Long 12.924584163945374, 77.58391341690712
+Relevance: Excellent
+.
+.
+.
+.
+.
+.
+.
+.
+.n .
+..
+The query for chain business is complete but the location modifier part of the query string
+is incomplete. As per research the most likely user intent for this query is for Starbucks
+inside or near Banashakari area. This suggestion is not inside the requested area but it is
+closest to Banashankari. Thus, the relevance rating for this suggestion should be
+Excellent.
+Result 2
+Starbucks Coffee
+LA Classic Building, 15/16, 100 Feet Ring Rd,
+J P Nagar Phase 5,
+J. P. Nagar, Bengaluru
+Type: Business
+Lat, Long 12.905954242536753, 77.59379999098523
+Relevance: Good
+This result is the 2nd closest to the location intent and should receive a rating of Good
+according to the Guidelines.
+Result 3
+Starbucks Coffee
+11, Arekere Main Rd, inside Bangalore Central, Arakere Gate, Panduranga Nagar, Bengaluru,
+Karnataka 560076
+Type: Business
+Lat, Long 12.890197754679129, 77.59750051679582
+And
+Starbucks Coffee
+Ground Floor, Nexus Mall, Hosur Rd, Chikku Lakshmaiah Layout, Koramangala, Bengaluru,
+Karnataka 560095
+Type: Business
+Lat, Long 12.934978746918318, 77.61185763763568
+Relevance: Acceptable
+Both the above results are located at almost equal distance from Banashakari and should
+receive a rating of Acceptable in presence of other closer suggestions.
+Result 4
+Starbucks Coffee
+756, 80 Feet Rd, 4th Block, Koramangala, Bengaluru, Karnataka 560034
+Type: Business
+Lat, Long 12.934438030590881, 77.61153218305046
+Relevance: Bad
+When there are many suggestions are present near requested locality, suggestions significantly
+farther away are demoted to Bad (Distance) according to Guidelines Section 4.3.1.
+.
+.
+.
+.
+.
+.
+.
+.
