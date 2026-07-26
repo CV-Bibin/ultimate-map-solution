@@ -18,7 +18,6 @@ const __dirname = path.dirname(__filename);
 // ==========================================
 // 🚀 API KEY LOAD BALANCER 🚀
 // ==========================================
-// Reads the comma-separated keys from .env
 const rawKeys = process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "";
 const apiKeys = rawKeys.split(',').map(k => k.trim()).filter(k => k.length > 0);
 
@@ -27,11 +26,9 @@ if (apiKeys.length === 0) {
   process.exit(1);
 }
 
-// Create an array of authenticated AI clients
 const aiClients = apiKeys.map(key => new GoogleGenAI({ apiKey: key }));
 console.log(`⚖️  Load Balancer initialized with ${aiClients.length} API key(s).`);
 
-// Round-robin function to distribute requests evenly across your keys
 let currentClientIndex = 0;
 const getAiClient = () => {
   const client = aiClients[currentClientIndex];
@@ -44,49 +41,50 @@ const getAiClient = () => {
 // ==========================================
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // ==========================================
-// 🛡️ AUTO-HEALING API WRAPPER (Catches 429s & 503s & Rotates Keys)
+// 🛡️ AUTO-HEALING API WRAPPER (Catches 429, 503, 403 & 404)
 // ==========================================
-const executeAgent = async (agentConfig, maxRetries = 5) => {
+const executeAgent = async (agentConfig, maxRetries = 6) => {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const client = getAiClient(); // Pulls the NEXT key in line
+      const client = getAiClient(); // Pulls the NEXT key in the round-robin
       const response = await client.models.generateContent(agentConfig);
       return response;
     } catch (error) {
-      // 🚨 FIX: Now catches BOTH 429 (Rate Limit) and 503 (Server Overloaded)
+      // 1. Catch Rate Limits (429) & Server Overload (503) -> WAIT & RETRY
       if (error.status === 429 || error.status === 503) {
-        console.warn(`⚠️ API Blocked (${error.status}) on Attempt ${attempt}/${maxRetries}. Waiting 15s to let Google reset...`);
+        console.warn(`⚠️ API Busy (${error.status}) on Attempt ${attempt}/${maxRetries}. Waiting 15s for Google to reset...`);
         await delay(15000); 
-      } else {
+      } 
+      // 2. Catch Dead/Restricted Keys (403), Bad Models (404), or Bad Requests (400) -> INSTANT ROTATION
+      else if (error.status === 403 || error.status === 404 || error.status === 400) {
+        console.warn(`🛑 Restricted/Invalid API Key Detected (${error.status}: ${error.message}). Instantly rotating to the next backup key...`);
+        // We do NOT use delay() here! The loop instantly restarts and pulls the next working key!
+      } 
+      // 3. Unhandled fatal error
+      else {
         console.error("❌ Fatal API Error:", error.message);
         throw error;
       }
     }
   }
-  throw new Error("CRITICAL: All API keys exhausted or servers are down. Please wait 1 minute before requesting again.");
+  throw new Error("CRITICAL: All API keys exhausted, restricted, or servers are down. Please check your .env file.");
 };
 // ==========================================
 // BULLETPROOF JSON SAFE PARSER
 // ==========================================
 const safeJSONParse = (rawText) => {
   try {
-    // 1. Strip standard markdown tags
     let cleanedText = rawText.replace(/```json/gi, '').replace(/```/gi, '').trim();
-
-    // 2. Find the start and end of the actual JSON object
     const startIndex = cleanedText.indexOf('{');
     const endIndex = cleanedText.lastIndexOf('}');
-
-    // 3. Extract ONLY the JSON part, ignoring any conversational AI preamble
     if (startIndex !== -1 && endIndex !== -1) {
       cleanedText = cleanedText.substring(startIndex, endIndex + 1);
     }
-
     return JSON.parse(cleanedText);
   } catch (error) {
     console.error("❌ Failed to parse AI response. Returning fallback object.");
     console.error("Raw Text Received:", rawText);
-    return {}; // Return empty object to prevent server crash
+    return {}; 
   }
 };
 
@@ -107,27 +105,6 @@ CRITICAL SYSTEM RULES:
 `;
 
 // ==========================================
-// SECURE PROXY ENDPOINT FOR OLA MAPS PLACES
-// ==========================================
-app.get('/api/ola-places', async (req, res) => {
-  const { location, query } = req.query;
-
-  if (!query || !location) {
-    return res.status(400).json({ error: "Missing required query parameters: location and query" });
-  }
-
-  try {
-    const olaUrl = `https://api.olamaps.io/places/v1/textsearch?location=${encodeURIComponent(location)}&query=${encodeURIComponent(query)}&api_key=${process.env.OLA_MAPS_API_KEY}`;
-    const response = await fetch(olaUrl);
-    const data = await response.json();
-    res.json(data);
-  } catch (error) {
-    console.error("Ola Maps API Proxy Error:", error);
-    res.status(500).json({ error: "Failed to fetch real-world data from Ola Maps." });
-  }
-});
-
-// ==========================================
 // 5-AGENT SEQUENTIAL EVALUATION PIPELINE
 // ==========================================
 app.post('/api/evaluate', async (req, res) => {
@@ -140,7 +117,6 @@ app.post('/api/evaluate', async (req, res) => {
   const taskType = taskData.taskType?.toLowerCase() || '';
   const prefix = taskType.includes('autocomplete') ? 'autocomplete' : 'search';
 
-  // Helper to read guideline splits securely
   const readGuide = (filename) => {
     try {
       const filePath = path.join(__dirname, 'guidelines', filename);
@@ -151,15 +127,14 @@ app.post('/api/evaluate', async (req, res) => {
     }
   };
 
-  // LOAD ALL 5 HYPER-FOCUSED FILES
   const intentGuide = readGuide(`${prefix}_intent.txt`);
   const relevanceGuide = readGuide(`${prefix}_relevance.txt`);
   const nameGuide = readGuide(`${prefix}_name_category.txt`);
   const addressGuide = readGuide(`${prefix}_address.txt`);
   const pinGuide = readGuide(`${prefix}_pin.txt`);
 
- // =========================================================
-  // ASSEMBLE SHARED CONTEXT (WITH BULLETPROOF NUMBERING)
+  // =========================================================
+  // ASSEMBLE SHARED CONTEXT
   // =========================================================
   let dataContext = `
 ${GLOBAL_AUDIT_BLUEPRINT}
@@ -175,9 +150,8 @@ Viewport Age: ${taskData.viewportAge || 'Not provided'}
 RESULTS TO EVALUATE:
 `;
 
-  // GUARANTEE every result has a strict integer ID
   taskData.results.forEach((r, index) => {
-    r.bulletproofId = Number(r.number) || (index + 1); // Force a valid number
+    r.bulletproofId = Number(r.number) || (index + 1); 
     dataContext += `
 Result #${r.bulletproofId}
 Title/Name: ${r.title}
@@ -190,7 +164,8 @@ Category: ${r.category || 'N/A'}
 
   try {
     console.log(`\n⚡ Launching 5 Sequential Agents (Auto-Healing Enabled)...`);
-// AGENT 1: QUERY INTENT MASTER
+    
+    // AGENT 1: QUERY INTENT MASTER
     console.log("⏳ Agent 1 (Intent) analyzing...");
     const intentRes = await executeAgent({
       model: "gemini-2.5-flash",
@@ -212,7 +187,7 @@ Category: ${r.category || 'N/A'}
                 userIntent: { type: "STRING" },
                 isNavigational: { type: "BOOLEAN" },
                 navigationalReasoning: { type: "STRING" },
-                viewportTips: { type: "STRING" } // 💡 New field to catch your custom diagnostic rules
+                viewportTips: { type: "STRING" } 
               },
               required: ["userIntent", "isNavigational", "navigationalReasoning", "viewportTips"]
             }
@@ -221,9 +196,9 @@ Category: ${r.category || 'N/A'}
         }
       }
     });
-    await delay(4500); 
+    await delay(8000);
 
- // AGENT 2: RELEVANCE ONLY (Nuanced Prediction Engine)
+    // AGENT 2: RELEVANCE ONLY (Nuanced Prediction Engine)
     console.log("⏳ Agent 2 (Relevance) analyzing...");
     const intentJsonTemp = safeJSONParse(intentRes.text);
     const calculatedTips = intentJsonTemp?.queryAnalysis?.viewportTips || "Evaluate standard proximity.";
@@ -254,8 +229,8 @@ Category: ${r.category || 'N/A'}
                 properties: {
                   resultNumber: { type: "INTEGER" },
                   relevanceRating: { type: "STRING" }, 
-                  confidenceScore: { type: "INTEGER", description: "0 to 100" }, // 💡 NEW
-                  alternativeRating: { type: "STRING", description: "E.g., 'Acceptable' or 'None'" }, // 💡 NEW
+                  confidenceScore: { type: "INTEGER", description: "0 to 100" }, 
+                  alternativeRating: { type: "STRING", description: "E.g., 'Acceptable' or 'None'" }, 
                   relevanceReasoning: { type: "STRING" }
                 },
                 required: ["resultNumber", "relevanceRating", "confidenceScore", "alternativeRating", "relevanceReasoning"]
@@ -266,16 +241,37 @@ Category: ${r.category || 'N/A'}
       }
     });
 
-    await delay(4500); 
+    await delay(8000);
 
-    // AGENT 3: NAME & CATEGORY ONLY
+    // AGENT 3: NAME & CATEGORY ONLY (Deep Verification Engine)
     console.log("⏳ Agent 3 (Name & Category) analyzing...");
     const nameRes = await executeAgent({
       model: "gemini-2.5-flash",
-      contents: `${dataContext}\nEvaluate Name & Category Accuracy. Address queries must be N/A.`,
+      contents: `${dataContext}\nEvaluate Name & Category Accuracy based on the strict Section 6 guidelines.`,
       config: {
-        systemInstruction: `You are a Name/Category Auditor. Follow guidelines perfectly:\n\n${nameGuide}\n\nCRITICAL THINKING PROCESS:\nStep 1: Deeply check the Name Accuracy first.\nStep 2: Deeply check the Category Accuracy second.\nStep 3: Output the final combined rating based EXACTLY on these allowed values.`,
-        temperature: 0.0,
+        systemInstruction: `You are a Name and Category Auditor with encyclopedic knowledge of global brands, corporate structures (LLC, Inc.), and official storefront naming conventions. 
+        
+        CRITICAL THINKING PROCESS (You MUST follow these exact steps):
+        STEP 1: IS IT AN ADDRESS? 
+        If the result is a street, city, state, or residential address (not a specific business/POI), the final rating is automatically "N/A". Stop here.
+        
+        STEP 2: DEEP NAME VERIFICATION (Use internal brand knowledge)
+        Compare the result name against the expected official website/storefront name of the queried business.
+        - CORRECT: Official name, missing location modifier (if not crucial), missing "The", or stylized logos.
+        - PARTIALLY CORRECT: Minor misspellings, unnecessary "The", missing/added corporate structure (Inc/LLC), Service-Level Mismatch (e.g., Outlet, Express, Superstore), or URL used as a name.
+        - INCORRECT: Severe misspellings changing meaning, completely wrong holding company, slang (e.g., Mickey D's), or former names.
+        
+        STEP 3: DEEP CATEGORY VERIFICATION
+        - If category is missing or N/A, consider it Correct (do not demote).
+        - INCORRECT CATEGORY: Misleading, misspelled (e.g., "Electrnics"), incomplete, or unexpected language.
+        
+        STEP 4: APPLY COMBINED LOGIC (Summary Table)
+        - The "Automatic Incorrect" Rule: If the Category is Incorrect OR the Name is Incorrect, your final output MUST be "Incorrect".
+        - The "Follow the Name" Rule: If Category is Correct (or missing), your final output matches the Name rating (Correct or Partially Correct).
+        
+        === RULE FILE: NAME & CATEGORY ===
+        ${nameGuide}`,
+        temperature: 0.0, 
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
@@ -288,11 +284,14 @@ Category: ${r.category || 'N/A'}
                   resultNumber: { type: "INTEGER" },
                   nameAccuracyRating: { 
                     type: "STRING",
-                    // 💡 STRICT VOCABULARY LOCK
                     enum: ["Correct", "Partially Correct", "Incorrect", "N/A", "Can't Verify"] 
                   },
-                  nameAccuracyReasoning: { type: "STRING", description: "Explain Name first, then Category." }
-                }
+                  nameAccuracyReasoning: { 
+                    type: "STRING", 
+                    description: "Write out your 4-step logic. e.g., 'Name is Partially Correct (Service mismatch). Category is Correct. Final Rating: Partially Correct.'" 
+                  }
+                },
+                required: ["resultNumber", "nameAccuracyRating", "nameAccuracyReasoning"]
               }
             }
           },
@@ -300,16 +299,34 @@ Category: ${r.category || 'N/A'}
         }
       }
     });
-    await delay(4500); 
+    await delay(8000);
 
-    // AGENT 4: ADDRESS ONLY
+    // =========================================================
+    // 💡 UPDATED BLOCK: AGENT 4 (Structural Breakdown Engine)
+    // =========================================================
     console.log("⏳ Agent 4 (Address) analyzing...");
     const addressRes = await executeAgent({
       model: "gemini-2.5-flash",
       contents: `${dataContext}\nEvaluate Address Accuracy based purely on structural components.`,
       config: {
-        systemInstruction: `You are an Address Verification Auditor. Follow rules perfectly:\n\n${addressGuide}`,
-        temperature: 0.0,
+        systemInstruction: `You are an Address Verification Auditor. Follow rules perfectly.
+
+        CRITICAL THINKING PROCESS (You MUST follow these exact steps):
+        STEP 1: LOCALE DETECTION
+        Check the address string. If the country is India (or state/city is in India), you MUST prioritize the India-specific address guidelines.
+        
+        STEP 2: COMPONENT BREAKDOWN
+        Extract and list the specific components provided in the result (e.g., Building/Plot, Street, Housing Community, Sub-locality, Locality/City, State, Postal Code, Country). 
+        
+        STEP 3: DEEP VERIFICATION
+        Evaluate the completeness and structural formatting based on the guidelines. Check for missing critical components (like PIN codes or Locality).
+        
+        STEP 4: FINAL RATING
+        Assign the final rating based on your findings.
+
+        === RULE FILE: ADDRESS ===
+        ${addressGuide}`,
+        temperature: 0.0, 
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
@@ -321,8 +338,12 @@ Category: ${r.category || 'N/A'}
                 properties: {
                   resultNumber: { type: "INTEGER" },
                   addressAccuracyRating: { type: "STRING" },
-                  addressAccuracyReasoning: { type: "STRING" }
-                }
+                  addressAccuracyReasoning: { 
+                    type: "STRING",
+                    description: "First, list the extracted components (e.g., 'Components: Street Number: X, Street Name: Y, Locality: Z...'). Then, explain any missing parts and your final logic."
+                  }
+                },
+                required: ["resultNumber", "addressAccuracyRating", "addressAccuracyReasoning"]
               }
             }
           },
@@ -330,8 +351,7 @@ Category: ${r.category || 'N/A'}
         }
       }
     });
-
-    await delay(4500); 
+    await delay(8000);
 
     // AGENT 5: PIN RULES ONLY
     console.log("⏳ Agent 5 (Pin) analyzing...");
@@ -363,21 +383,19 @@ Category: ${r.category || 'N/A'}
     
     console.log("✅ All agents finished executing. Stitching data...");
 
-    // =========================================================
-    // LOUD TERMINAL DEBUGGER (Shows us exactly what the AI did)
-    // =========================================================
+    // LOUD TERMINAL DEBUGGER
     console.log("\n--- RAW AI OUTPUT FROM AGENT 2 (RELEVANCE) ---");
     console.log(relevanceRes.text);
     console.log("----------------------------------------------\n");
 
-  // PARSE INDEPENDENT DATA SETS WITH SAFE PARSER
+    // PARSE INDEPENDENT DATA SETS WITH SAFE PARSER
     const intentJson = safeJSONParse(intentRes.text);
     const relevanceJson = safeJSONParse(relevanceRes.text);
     const nameJson = safeJSONParse(nameRes.text);
     const addressJson = safeJSONParse(addressRes.text);
     const pinJson = safeJSONParse(pinRes.text);
 
-   // STITCH THE PARTS TOGETHER USING THE BULLETPROOF ID
+    // STITCH THE PARTS TOGETHER USING THE BULLETPROOF ID
     const combinedResults = taskData.results.map((r) => {
       const matchNum = r.bulletproofId;
 
@@ -389,8 +407,8 @@ Category: ${r.category || 'N/A'}
       return {
         resultNumber: matchNum,
         relevanceRating: relMatch.relevanceRating || "Error",
-        confidenceScore: relMatch.confidenceScore || 0, // 💡 NEW
-        alternativeRating: relMatch.alternativeRating || "None", // 💡 NEW
+        confidenceScore: relMatch.confidenceScore || 0, 
+        alternativeRating: relMatch.alternativeRating || "None", 
         relevanceReasoning: relMatch.relevanceReasoning || "Agent failed to output relevance reasoning.",
         nameAccuracyRating: nameMatch.nameAccuracyRating || "Error",
         nameAccuracyReasoning: nameMatch.nameAccuracyReasoning || "Agent failed to output name reasoning.",
@@ -399,13 +417,14 @@ Category: ${r.category || 'N/A'}
         pinAccuracyInstruction: pinMatch.pinAccuracyInstruction || "Agent failed to output pin instruction."
       };
     });
+
     // MASTER PAYLOAD SENT TO FRONTEND
     const masterEvaluation = {
       queryAnalysis: {
         userIntent: intentJson.queryAnalysis?.userIntent || "N/A",
         isNavigational: intentJson.queryAnalysis?.isNavigational || false,
         navigationalReasoning: intentJson.queryAnalysis?.navigationalReasoning || "N/A",
-        viewportTips: intentJson.queryAnalysis?.viewportTips || "No viewport discrepancies found." // 💡 Passed cleanly to React UI
+        viewportTips: intentJson.queryAnalysis?.viewportTips || "No viewport discrepancies found." 
       },
       results: combinedResults
     };

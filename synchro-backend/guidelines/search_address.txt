@@ -1,0 +1,1173 @@
+===============================================================================
+7. ADDRESS ACCURACY: COMPONENTS AND ISSUES
+===============================================================================
+
+Address Accuracy is split into two main parts: Components and Issues and Result 
+Expectation. This section will discuss Components and Issues and the next 
+section will discuss Result Expectations.
+
+===============================================================================
+7.1. ADDRESS COMPONENTS
+===============================================================================
+
+Address components are the elements used to form the address details for each 
+result. These components include street number, unit/apt, street name, 
+locality, region/state, postal code, and country. The components are defined 
+in these guidelines with a global approach in mind. There may be variations 
+for specific markets that are not addressed here. See your Country Specific 
+guidelines for more information on the address component requirements for each 
+type of result.
+
+This section covers the issues that can be associated with the address 
+components as well as the possible issues that can be associated with the 
+address itself. It refers to the checkboxes presented in the rating interface 
+when Incorrect is selected. Checkboxes should be selected for incorrect or 
+missing information. Issues can occur within parts of the address or the 
+entire address.
+
+-------------------------------------------------------------------------------
+7.1.1. Street Number
+-------------------------------------------------------------------------------
+
+If the result address has an incorrect or missing street number rate Address 
+Accuracy as Incorrect – Street Number. Choose all identified incorrect or 
+missing components. If the issue is not tied to individual components but to 
+an issue pattern, choose the appropriate issue instead.
+
+Never select issues and components at the same time to report the same problem. 
+That is, do not rate Incorrect — Language/Script issue for the entire address 
+and also Incorrect — Street Name because street name is in an incorrect language.
+
+When a Language/Script issue is present, make sure to check the address 
+components for accuracy and to select the appropriate checkbox. For instance, 
+if you select language issue for the entire address, you can also mark street 
+number as incorrect, since this is an error that's not language related.
+
+Examples: Street Number
+-----------------------
+Result: 7-Eleven | Result Address: 836 E Fremont Ave, Sunnyvale, CA 94087
+Official Address: 834 E Fremont Ave, Sunnyvale, CA 94087, USA
+• Address Accuracy: Incorrect – Street Number
+Reason: Select the Street number checkbox because the street number in the 
+result address is incorrect.
+
+Result: Defour | Result Address: Potgieterstraat, 1053 XS Amsterdam, Netherlands
+Official Address: Potgieterstraat 47, 1053 XS Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Street Number
+Reason: Select the Street number checkbox because the street number is missing.
+
+Street Number Extensions
+------------------------
+Some markets use a street number extension system. Street number extensions 
+are part of the street number, not a further breakdown of it like building or 
+unit numbers. If a street number extension is incorrect or missing from a POI 
+address it should be treated as an incorrect/missing street number. 
+
+Result: Elkjøp Halden | Result Address: Walkersgate 8, 1771 Halden, Norway
+Official Address: Walkersgate 8c, 1771 Halden, Norway
+• Address Accuracy: Incorrect – Street Number
+Reason: In Norway, extensions are part of the street number. The result is 
+missing 'c'.
+
+Result: REMA 1000 Tynset | Result Address: Elfengveien 4 A, 2500 Tynset, Norway
+Official Address: Elfengveien 4 B, 2500 Tynset, Norway
+• Address Accuracy: Incorrect – Street Number
+Reason: The result has an incorrect number extension ‘A’ instead of ‘B’.
+
+Address Range
+-------------
+When an address range is given by the query or returned as a result, consider 
+it Correct when:
+• The result street number is within the queried range.
+• The result address range exists and contains the queried street number.
+• The range or number matches the odd/even numbering system for left/right 
+  side of street required by the country.
+
+Result: The Crutched Friar | Suggestion: 39 Crutched Friars, London
+Official Address: 39-41 Crutched Friars, London EC3N 2AE, UK
+• Address Accuracy: Correct
+Reason: The street number in the suggestion is within the official address range.
+
+Result: The Crutched Friar | Suggestion: 45 Crutched Friars, London
+Official Address: 39-41 Crutched Friars, London EC3N 2AE, UK
+• Address Accuracy: Incorrect – Street Number
+Reason: The street number in the suggestion is outside of the official range.
+
+Result: 26 Winchester Avenue | Suggestion: Burpengary East Qld 4505 Australia
+Official Address: 25-27 Winchester Avenue, Burpengary East Qld 4505 Australia
+• Address Accuracy: Incorrect – Street Number
+Reason: The number 26 is even while the official address range is odd.
+
+Result: Apartamentos Oporto | Suggestion: Rua de Dom Hugo 1-45 Porto
+Official Address: Rua de Dom Hugo 17 4050 Porto Portugal
+• Address Accuracy: Incorrect – Street Number
+Reason: The street range in the suggestion does not exist. This is a random 
+address range and should be considered incorrect even if it contains the 
+official street number.
+
+-------------------------------------------------------------------------------
+7.1.2. Unit/Apt
+-------------------------------------------------------------------------------
+
+A street number can be divided into unit, apartment, or building numbers. 
+A unit number should be correct and present when the official address of a 
+business/POI contains a unit number. When a business does not list a unit 
+number and the unit number cannot be confirmed, no unit number should be given.
+
+Examples: Unit Number
+---------------------
+Result: Vuori | Result Address: 333 Santana Row Suite #1110 San Jose, CA 95128
+Official Address: 333 Santana Row Suite #1110 San Jose, CA 95128
+• Address Accuracy: Correct
+
+Result: Vuori | Result Address: 333 Santana Row San Jose, CA 95128
+Official Address: 333 Santana Row Suite #1110 San Jose, CA 95128
+• Address Accuracy: Incorrect – Unit Number
+Reason: Result address is missing the unit number.
+
+Result: Vuori | Result Address: 333 Santana Row Suite #2490 San Jose, CA 95128
+Official Address: 333 Santana Row Suite #1110 San Jose, CA 95128
+• Address Accuracy: Incorrect – Unit Number
+Reason: Result address has a different unit number.
+
+-------------------------------------------------------------------------------
+7.1.3. Street Name
+-------------------------------------------------------------------------------
+
+If the result address has an incorrect or missing street name rate Address 
+Accuracy as Incorrect – Street Name.
+
+Alternative Street Names: Consider a street name correct when the name used is 
+still valid and in the expected language. If the older name is no longer in use, 
+rate it Incorrect – Street Name.
+Misspelled Street Names: Misspellings, including missing diacritics, may be 
+rated Incorrect – Street Name.
+Street Directions and Types: If they are incorrect or missing, the street name 
+is wrong and rated Incorrect – Street Name.
+
+Examples: Street Name
+---------------------
+Result Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Correct
+
+Result Address: Van Baerlestraat 6, 1071 DJ Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Street Name
+Reason: Address has the wrong street name.
+
+Result Address: 6, 1071 DJ Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Street Name
+Reason: Address has a missing street name.
+
+Result Address: Musuemplein 6, 1071 DJ Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Street Name
+Reason: Street name is misspelled (“ue” instead of “eu”).
+
+Result Address: Bozego Ciala, Wrocław, Poland
+Official Address: Bożego Ciała, Wrocław, Poland
+• Address Accuracy: Incorrect – Street Name
+Reason: Missing diacritics in two letters (ż and ł) treated as misspelling.
+
+Result Address: Museumkade 6, 1071 DJ Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Street Name
+Reason: Wrong type of street (“plein” vs “kade”).
+
+Result Address: 118 El Camino Real, Sunnyvale, CA 94087
+Official Address: 118 E El Camino Real, Sunnyvale, CA 94087
+• Address Accuracy: Incorrect – Street Name
+Reason: Missing the direction (E).
+
+Result Address: 3530 E El Camino Real, Santa Clara, CA 95051
+Official Address: 3530 El Camino Real, Santa Clara, CA 95051
+• Address Accuracy: Incorrect – Street Name
+Reason: Additional direction (E) which is wrong and does not exist.
+
+-------------------------------------------------------------------------------
+7.1.4. Sub-Locality and Administrative Subdivisions
+-------------------------------------------------------------------------------
+Some countries or areas require an additional subdivision, like sub-locality. 
+Rate a wrong sub-locality as Incorrect – Sub-Locality.
+
+-------------------------------------------------------------------------------
+7.1.5. Locality
+-------------------------------------------------------------------------------
+Every result requires the correct locality component. Misspellings within the 
+locality name, including missing diacritics, may be rated Incorrect – Locality.
+
+Examples: Locality
+------------------
+Result Address: Museumplein 6, 1071 DJ Utrecht, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Locality
+
+Result Address: Museumplein 6, 1071 DJ Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Locality (Missing)
+
+Result Address: Jana Matejki 90-237 Lódz Polska
+Official Address: Jana Matejki 90-237 Łódź Polska
+• Address Accuracy: Incorrect – Locality (Missing diacritics)
+
+-------------------------------------------------------------------------------
+7.1.5. (cont.) Region or State
+-------------------------------------------------------------------------------
+Each country has its own understanding of what is expected for region/state.
+
+Examples: Region/State
+----------------------
+Result Address: 1384 Navarro Dr, Sunnyvale, 94087, USA
+Official Address: 1384 Navarro Dr, Sunnyvale, CA 94087, USA
+• Address Accuracy: Incorrect – Region/State (Missing mandatory state)
+
+Result Address: Museumplein 6, 1071 DJ Amsterdam, North-Holland, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Correct with formatting issue (Redundant but correct)
+
+Result Address: Museumplein 6, 1071 DJ Amsterdam, North-Brabant, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Region/State (Incorrect region applied)
+
+-------------------------------------------------------------------------------
+7.1.6. Postal Code
+-------------------------------------------------------------------------------
+If a postal code is not mandatory but is present, rate Correct as long as it 
+applies to at least part of the feature.
+
+Result Address: Museumplein 6, 1071 DM Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Postal Code (Wrong code)
+
+Result Address: Museumplein 6, Amsterdam, Netherlands
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Postal Code (Missing code)
+
+-------------------------------------------------------------------------------
+7.1.7. Country
+-------------------------------------------------------------------------------
+Country should always be included when the result is located in a country 
+other than the test locale. If missing, rate Incorrect – Country.
+
+===============================================================================
+7.2. ADDRESS DOES NOT EXIST
+===============================================================================
+
+An address-type result needs to be associated with a building or with a plot 
+of land that has been officially assigned that address. If you find strong 
+evidence it does not exist, rate Incorrect – Address does not exist. 
+Note: This rating should not be applied to POI addresses.
+
+===============================================================================
+7.3. LANGUAGE/SCRIPT ISSUE IN ADDRESS
+===============================================================================
+
+The address details must be in a language and script that matches the test 
+language, the user query, or the result region.
+
+Examples: Language/Script (User in US using English)
+----------------------------------------------------
+Test Locale: en_US | Result: 1384 Navarro Dr, Sunnyvale, CA 94087
+• Address Accuracy: Correct
+
+Test Locale: de_DE | Result: 1384 Navarro Dr, Sunnyvale, CA, 94087, USA
+• Address Accuracy: Correct (Includes country outside of Germany)
+
+Test Locale: en_US | Result: Museumplein 6, 1071 DJ Amsterdam
+Official Address: Museumplein 6, 1071 DJ Amsterdam, Netherlands
+• Address Accuracy: Incorrect – Country (Missing country outside US locale)
+
+===============================================================================
+7.4 & 7.5 OTHER ISSUES
+===============================================================================
+
+Country-Specific Issue: Use when there is an address problem not covered by 
+available checkboxes (e.g., highly unusual formats). 
+Other Issue: Use for duplicate components, POI names in address details, 
+natural features with street elements, or P.O. Box addresses.
+
+===============================================================================
+7.6. CORRECT WITH FORMATTING ISSUE
+===============================================================================
+
+When all result address information is correct and present, but not in the 
+format expected:
+• Components are in unexpected order
+• Non-required but correct address components
+• Extra spacing or double commas [,,]
+
+===============================================================================
+7.7. CAN’T VERIFY
+===============================================================================
+
+An address is rated Can’t Verify when it cannot be confirmed as Correct or 
+Incorrect due to lack of resources or unexpected address formats on the 
+official website (like intersections or exit addresses).
+
+===============================================================================
+8. ADDRESS ACCURACY: RESULT EXPECTATIONS
+===============================================================================
+
+Different address details are expected for each result type (Business/POI, 
+Address type, Features without expected address).
+
+-------------------------------------------------------------------------------
+8.1. Business/POI Result
+-------------------------------------------------------------------------------
+The address details of a business or POI generally consist of: street number, 
+street name, locality, region, postal code, and country. If an entity has more 
+than one official address, accept any of them as Correct.
+
+Department Addresses
+--------------------
+When the official webpage does not give a complete address for a large entity 
+(mall, university, etc.):
+• Rate Correct when it matches the address of any department at the same location.
+• Rate Correct when it lists the correct locality for the entity.
+
+Result: Dartmouth College | Address: 10 N Main St, Hanover, NH 03755
+Official: Hanover, NH 03755
+• Address Accuracy: Correct (Matches Admissions office address)
+
+Result Missing the Street Address
+---------------------------------
+When both the result and the official webpage show identical but incomplete 
+street addresses and the locality is correct, consider the address Correct.
+
+P.O. Box, Mailing Addresses, and Management Offices
+---------------------------------------------------
+Addresses that point to a different location or building (management offices, 
+P.O. Boxes) are not valid and are rated Incorrect – Other Issue.
+
+Businesses/POI with Moving Locations
+------------------------------------
+• Random location: Rate Result is closed or does not exist.
+• Fixed schedule: Accept the address of their longest stay over a full cycle.
+• Fixed location: Evaluated like a standard business.
+
+-------------------------------------------------------------------------------
+8.2. Address Type Results
+-------------------------------------------------------------------------------
+Address results generally include: street number, street name, postal code, 
+locality and country. P.O. boxes are not valid addresses in the map context.
+
+Street Results
+--------------
+• Local roads: Require appropriate locality and state name.
+• Highways/Interstates: Do not require a locality or state component.
+
+-------------------------------------------------------------------------------
+8.3. Features Without an Expected Address
+-------------------------------------------------------------------------------
+Natural features (rivers, mountains, islands) typically do not have a street 
+address. If a street address is present, it is Incorrect – Other Issue.
+• A locality may be acceptable if appropriate for the size of the feature.
+• State or Country are acceptable.
+
+POIs Without an Expected Address
+--------------------------------
+Includes Parks, Monuments, Bridges, Squares, Parking lots, Transit POIs.
+• They do not need to show an official street address even if one exists.
+• The locality must be returned whenever a POI is small enough to fit entirely 
+  within it.
+
+Example: Quincy Station | Address: Chicago, IL
+Official: 220 S. Wells St, Chicago, IL 60606
+• Address Accuracy: Correct (Transit POI, locality is sufficient).
+
+-------------------------------------------------------------------------------
+Examples: Official Address Present (Full Street Address)
+-------------------------------------------------------------------------------
+
+Query: Embarcadero Station
+Official Address: 298 Market St, San Francisco, CA 94111
+
+Ratings
+
+• Result Address: Market St, San Francisco, CA
+  → Address Accuracy: Correct
+Reason: The result address is just a street. Since the street matches the 
+street listed within the official address it should be considered correct.
+
+• Result Address: 388 Market St, San Francisco, CA 94111
+  → Address Accuracy: Incorrect – Street Number
+Reason: The result has a full address. The street number does not match the 
+number listed within the official address and should be considered incorrect.
+
+• Result Address: Davis St, San Francisco, CA
+  → Address Accuracy: Incorrect – Street Name
+Reason: The result address is just a street. The street is not the same as 
+the street listed within the official address and should be considered incorrect.
+
+• Result Address: (No address details provided)
+  → Address Accuracy: Incorrect – Locality
+Reason: The result has no address details at all. Locality is the minimum 
+component required for this kind of result and should be rated Incorrect – 
+Locality if missing.
+
+-------------------------------------------------------------------------------
+8.3.2.2. (cont.) Official address is a partial street address
+-------------------------------------------------------------------------------
+
+When the result address is more specific than the official address it can be 
+rated as Can’t Verify or Incorrect, unless another official source can be found 
+to confirm the returned address.
+
+Full Address: When the result contains a full address it should be rated Can’t 
+Verify if all of the following apply:
+• It does not belong to another POI/entity
+• The street within the result address matches the street listed as the official address
+
+If the full address belongs to another building not associated with the POI it 
+should be rated Incorrect.
+
+Examples: Partial Official Address
+----------------------------------
+Query: St. Nicholas’ Church
+Official Address: Nikolaikirchplatz, 10178 Berlin, Germany
+
+Ratings
+
+• Result Address: Nikolaikirchplatz 3, 10178 Berlin, Germany
+  → Address Accuracy: Can’t Verify
+Reason: The result POI is a landmark church and museum. The result has a full 
+address. The street number is not associated with any other POI or entity and 
+the street within the address matches the official street address.
+
+• Result Address: Nikolaikirchplatz 5, 10178 Berlin, Germany
+  → Address Accuracy: Incorrect – Street Number
+Reason: The result has a full address. The street number belongs to a building 
+not associated with the POI and should be considered incorrect. The street 
+within the address matches the official street address.
+
+• Result Address: Poststraße 1, 10178 Berlin, Germany
+  → Address Accuracy: Incorrect – Street Number, Street Name
+Reason: The result has a full address. The street name does not match the 
+official street name, so both address components should be considered incorrect.
+
+-------------------------------------------------------------------------------
+8.3.2.3. No Official Address
+-------------------------------------------------------------------------------
+
+If no official street address is found, the result street address can be rated 
+as Can’t Verify or Incorrect unless another official source, like street 
+imagery, can be found to confirm the returned address. When there is no official 
+address the returned street address cannot be confirmed and therefore cannot be 
+considered correct. (Please see your Country-Specific guideline for more details.)
+
+Full Address: If the full address belongs to another building not associated 
+with the POI (even if they are on the same street) it should be rated Incorrect. 
+When the result contains a full address it should be rated Can’t Verify if all 
+of the following apply:
+• It belongs to a building associated with the intended POI/entity
+• The street provides access to the intended POI
+
+Street: When the result address is just a street it should be rated Can’t 
+Verify if:
+• The street provides access to the intended POI
+
+Determining Access:
+A person must be able to reach the POI directly from the given street by 
+walking or driving. This includes:
+• Streets providing access by following the boundaries of the feature or 
+  leading into it.
+• T-intersections:
+  - A street ending at an intersection does not provide access to the feature 
+    on the other side of it.
+  - A street provides access to a feature when it continues through the feature 
+    (even as a different road type with or without a different name) as long 
+    as it keeps its original name on the other side of the feature, and by doing 
+    so provides physical access.
+• Ignore access restrictions when considering whether a street provides access 
+  or not.
+
+Examples: No Official Address (Access Rules)
+--------------------------------------------
+Query: Grosvenor Square Garden (Park)
+
+Ratings
+
+• Result Address: Grosvenor Square, London
+  → Address Accuracy: Can’t Verify
+Reason: The result address is the street in front of the result POI. This 
+street provides direct access to the result POI.
+
+• Result Address: N Audley St. London
+  → Address Accuracy: Incorrect – Street Name
+Reason: The street ends in a T-intersection with the park on the other side. 
+The street does not continue on the other side as it becomes S Audley St. and 
+is therefore rated Incorrect.
+
+
+
+
+=======================================================
+## PART 2: REGION-SPECIFIC RULES — INDIA (CRITICAL OVERRIDE)
+=======================================================
+*INSTRUCTION TO AI: If the result address is located in India, you MUST prioritize the following rules over the general rules above.*
+
+Additional Mandatory Components that might NOT be present in all instances
+
+-------------------------------------------------------------------------------
+1.2.1. Housing/ Commercial Complex with Buildings
+-------------------------------------------------------------------------------
+In India most residences are in multi-story buildings or housing communities 
+commonly referred to as: Society, Co-op Housing Society or Apartment Complex. 
+The name of the community forms a critical part of the residential address.
+
+For rating purposes the Building number is the “Street number” and Community 
+name is “Other”. If either of the two components is missing, rate as Incorrect 
+“Street number” or Incorrect “Other” respectively. 
+Note: if Community name is the only wrong component, rate Incorrect “Street 
+number”. Please refer to the example in the table below.
+
+Example:
+Official address of POI: Ganesh Traders, Tarangan Building B, Road Number 12, 
+Dahanukar Colony, Kothrud, Pune 411038
+
+Address Components:
+• Street Number: Building B
+• Street name: Road Number 12
+• Housing Community Name: Tarangan
+• Sub locality 2: Dahanukar Colony
+• Sub locality 1: Kothrud
+• Locality: Pune
+• State: Maharashtra
+• Postal Code: 411038
+• Country: India
+
+| Result Address examples | Description | Rating |
+| :--- | :--- | :--- |
+| Building B, Road Number 12, Dahanukar Colony, Kothrud, Pune 411038 | Missing housing community name “Tarangan” | Incorrect - Other |
+| Taranagan, Road Number 12, Dahanukar Colony, Kothrud, Pune 411039 | Missing Building Name “Building B” | Incorrect - Street Number |
+| Tarangan Building C, Road Number 12, Dahanukar Colony, Kothrud, Pune 411038 | Incorrect Building “Building C” | Incorrect - Street Number |
+| Taraka Building B, Road Number 12, Dahanukar Colony, Kothrud, Pune 411038 | Incorrect Housing community name “Taraka” (Building is located in a completely different society) | Incorrect - Street Number |
+| Taraka, Building C, Road Number 12, Dahanukar Colony, Kothrud, Pune 411038 | Incorrect housing community name “Taraka” & Building “C” | Incorrect - Other AND Incorrect - Street Number |
+
+-------------------------------------------------------------------------------
+1.2.2. Housing/ Commercial Complex with Units as Shops
+-------------------------------------------------------------------------------
+Individual shops inside the housing communities or commercial estates may or 
+may not have Building/ Street number listed in the address. These shops are 
+denoted by Shop Number, Plot Number, Survey No. etc.
+
+For rating purposes the Shop Number is the “Unit Number” and the Housing/
+Commercial Complex name is “Other”. If either of the two components is missing, 
+rate as Incorrect “Unit number” or Incorrect “Other” respectively. 
+Note: If Housing/Commercial Complex name is the only wrong component, rate 
+Incorrect “Unit number”. 
+Also Note: Shop number is the Unit Number and the building is a Street number.
+
+Example:
+Official address of POI: Sai Enterprises, Plot No.17, Sadanand Society, 
+Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune
+
+Address Components:
+• Unit Number: Plot No.17
+• Housing Complex: Sadanand Society
+• Street name: Bhagali Hospital Lane
+• Sub locality 1: Bibvewadi
+• Locality: Pune
+• State: Maharashtra
+• Postal Code: 411037
+• Country: India
+
+| Result Address examples | Description | Rating |
+| :--- | :--- | :--- |
+| Plot No.17, Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune | Missing housing community name “Sadanand Society” | Incorrect - Other |
+| Sadanand Society, Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune | Missing Unit number “Plot No. 17” | Incorrect - Unit Number |
+| Plot No.25, Sadanand Society, Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune | Incorrect Unit Number “Plot No.25” | Incorrect - Unit Number |
+| Plot No.17, Sadaphuli Society, Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune | Incorrect Housing community name “Sadaphuli Society” (Plot located in a different society) | Incorrect - Unit Number |
+| Plot no. 25, Sadaphuli Society, Bhagali Hospital Lane, Sangamnagar, Bibvewadi, Pune | Incorrect housing community name “Sadaphuli Society” & Unit number “Plot No.25” | Incorrect - Other AND Incorrect - Unit Number |
+
+===============================================================================
+1.3. ADDRESS COMPONENTS NOT EXPECTED FOR THE PURPOSE OF RATING
+===============================================================================
+
+1.3.1. Landmarks
+----------------
+Landmarks are popular POIs, AOIs or any other historical monuments which are 
+commonly used in Indian addresses to make it easier for a user to locate an 
+address. Landmarks can be listed in official addresses but they are not 
+mandatory for the purpose of rating.
+Examples: Near Ram mandir, Opp Maruti Showroom
+
+1.3.2. Floor
+------------
+Floor number is listed in the address located inside a building. This component 
+is not mandatory for rating purposes.
+Example: H-7/8, Everest Building, 9th Floor, Tardeo Road, Tardeo, Mumbai – 400034
+
+1.3.3. Other components
+-----------------------
+• Taluka: Taluka also referred to as “Tehsil” is an administrative division of 
+  India denoting a sub-district. Taluka can consist of multiple villages and a 
+  few towns. This element is not considered mandatory for the purpose of rating 
+  and should not be marked as incorrect if missing.
+  (Exceptions: In case of Rural area POIs. Sometimes, Taluka is listed instead 
+  of Locality/District and should be used as a reference if Locality/District 
+  is missing.)
+• PO Box: “PO Box number” if listed in official address is not mandatory for 
+  the purpose of rating and should not be marked incorrect if missing.
+
+===============================================================================
+1.5. MAPS SEARCH - RESULT EXPECTATION
+===============================================================================
+
+-------------------------------------------------------------------------------
+1.5.1. POI Results
+-------------------------------------------------------------------------------
+
+A. Urban area results
+The POI located in metro cities or popular cities in country can be defined as 
+Urban areas.
+
+| Unit Number | Street Number | Housing Community Name* | Street name | Sublocality 2 | Sublocality 1 | Locality | State | Postal Code |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| (if applicable) | (if applicable) | (if applicable) | (if applicable) | (if applicable) | (if applicable) | | | |
+| **At least Unit Number or Street Number must be present** | **Mandatory if listed on official** | **At least Street name or Sub locality 2 must be present** | **Mandatory for urban areas** | **Mandatory** | **Mandatory** | **verify as correct if listed** |
+| *If all are present on official website, compare them with the result address and missing components should be marked appropriately. However, more than 2 sub localities on the official address is not required in the result address (Refer to Sec 5.6)* |
+
+Notes: Mandatory (if applicable)
+• Unit number or Street number: At least one of the two components or both 
+  should be present. The term “If applicable” is based on what is listed on 
+  the official website.
+• Street name or Sub locality 2: At least one of the two components or both 
+  should be present, “If applicable” based on what is listed on the official 
+  website. However, if the official website does not list either of these two 
+  components and the result address has it, other sources have to be used to 
+  verify this data.
+• Housing/Commercial complex if listed on official website. Refer to section 
+  1.2 for applicable cases.
+• Sub locality 1 is mandatory only “If applicable” which is based on official 
+  website, however, if the official website does not list it and the result 
+  address has it, other sources have to be used to verify this data.
+• Components like Sub localities, Locality, State and Postal code in the result 
+  address might differ from the official address, this has to be verified as 
+  correct using Govt. Geo website https://bhuvan-app1.nrsc.gov.in/bhuvan2d/bhuvan/bhuvan2d.php# 
+  or https://www.indiapost.gov.in/vas/Pages/IndiaPostHome.aspx.
+
+B. Rural area results (Villages)
+POIs located in villages or non popular cities can be defined as rural areas.
+
+| Unit Number | Street Number | Housing Community Name | Street name | Sublocality 2 | Sublocality 1 | Locality | State | Postal Code |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| (if applicable) | (if applicable) | (if applicable) | (if applicable) | (if applicable) | | | | |
+| **Mandatory only (if listed on official website or consensus between other sources)** | **At least Street name or one Sub localities (village name, Taluka name) is Mandatory** | | **Mandatory** | **Mandatory** | **verify as correct if listed** |
+| *If official website is not available, use consensus between multiple other sources to verify the components listed in the POI result address. Mark components as missing only if they can be verified as missing in result address based on consensus.* |
+
+-------------------------------------------------------------------------------
+1.5.2. Residential Address result
+-------------------------------------------------------------------------------
+
+A. Urban area results
+
+| Unit Number | Street Number | Housing Community | Street name | Sublocality 2 | Sublocality 1 | Locality | State | Postal Code |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Not Mandatory** | **Mandatory** | **Mandatory (if applicable)** | **At least Street name or Sub locality 2 is Mandatory** | **Mandatory for urban areas** | **Mandatory** | **Mandatory** | **verify as correct if listed** |
+
+B. Rural area results
+
+| Unit Number | Street Number | Housing Community Name | Street name | Sublocality 2 | Sublocality 1 | Locality/District/Taluka | State | Postal Code |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mandatory only if listed on official website or can be verified using consensus between other sources** | **At least Street name or one Sub localities is Mandatory** | **Mandatory** | **Mandatory** | **verify as correct if listed** |
+
+-------------------------------------------------------------------------------
+1.5.3. Other types of POI Results
+-------------------------------------------------------------------------------
+There are other POI address results like Transit, Monuments, Religious places 
+(Temples, Shrines, Mosques, Churches, Gurudwara etc.), Parks, Beaches which 
+have a slightly different address expectation. This is discussed in detail in 
+Section 6 of this document.
+
+===============================================================================
+2. COUNTRY SPECIFIC ADDRESS COMPONENTS
+===============================================================================
+
+This section explains different types of Unit numbers, Street numbers, 
+Sub-localities and components present in POI addresses which are unique to 
+Indian addresses.
+
+-------------------------------------------------------------------------------
+2.1. Unit Number
+-------------------------------------------------------------------------------
+Unit number as per the Global guidelines implies a further division of the 
+Street number for e.g Flat/Apt/Unit; however, in the Indian Address system, 
+there are additional components like Shop Number/Plot number/Survey number/
+Block Number and some other types which are also marked as Unit numbers for 
+rating purposes.
+
+| Unit type | Official Address | Description | Mandatory in POI address? |
+| :--- | :--- | :--- | :--- |
+| **Units located inside a Building** | | | |
+| Unit/ Shop Number | **Dominos Pizza, Unit No. 01-13**, First Floor, Ascendas Park Square Mall, International Tech Park, Bengaluru, Karnataka, 560066, India | Any unit located inside a Building e.g Mall | Yes, If listed on official for a POI |
+| **Units located inside a housing community or commercial complex** | | | |
+| Unit/ Shop Number | **HDFC Bank, Shop No 1 to 4**, GF, Konark Elegance Vadgaon Sheri Pune - 411014 | Shop No 1 to 4 located inside Konark Elegance housing community is the unit number | Yes, If listed on official for a POI. |
+| **Units located on the street** | | | |
+| Plot Number | **HDFC Bank ATM, PN 104A** Jillelaguda Hyderabad - 500079 | Unique number assigned to the POI. | Yes, If listed on official for a POI |
+| Survey Number | **Dominos Pizza, Survey No. 78/5**, Sri Gowri Krishna Arcade, Bellandur Main Road, Opp. Rama Temple, Adarsh Palm Retreat, Bengaluru, Karnataka 560103, India | A land survey number is a unique number assigned to a specific piece of land to maintain records. The record contains the information about the location, size, shape, and ownership of the land. In this case Survey No 78/5 is considered as Unit number. | Yes, If listed on official for a POI |
+| Shop Number | **Sabhyata, Shop No-29**, Ground Floor, Commercial Street Bangalore, Karnataka, India 560001 | Individual shops located on the street. | Yes, If listed on official for a POI |
+| **Special Cases** | | | |
+| Unique number listed along with the street number. | **Mangaldeep, 3140**, (1st to 4th Floor) Sripal Complex, Huns Talkies Rd, Belgaum, Karnataka 590002 | In this case since Street Number is defined by a Building Name (Sripal Complex) '3140' is below street and listed as Unit Number | Yes, If listed on official for a POI |
+| Industrial estate | **Colorado, B-11/2**, Industrial Estate, West Of Chord Road, Rajajinagar, Bengaluru, Karnataka 560044 | Industrial estates is a designated area for industries. The address usually has a unit/plot number allocated to each industry. The example is from the Industrial area in the state of Karnataka. The number allotted for each industry denotes a unit number | Yes, if listed on the official website |
+| Two Unit numbers listed in the address | **Music Store, Survey no 300/1 , Plot no 9/1**, Radhakrishna nagar, Jalgaon, Maharashtra 425001 India | In this example there are two unit numbers listed on the official website. Rating will be as follows: 1) Result returned 1 of the two unit number: **Correct**. 2) Result returns both incorrect or missing both: **Incorrect**. 3) Both present but any 1 is incorrect: **Incorrect**. | Unit number is Mandatory if listed on the official website and at least one of the two Unit numbers listed in the official address has to be present and accurate or if both present they have to be accurate to rate the address correct |
+
+Other types of Unit Number which are rarely seen:
+1. Khasra No. (e.g Khasra No 36/8/1)
+2. Booth No. (e.g Booth No 10)
+3. SCO No. (e.g Shop cum Office number - e.g SCO-3025-26)
+4. Counter No. (e.g Counter No 13, 2nd Floor)
+5. Premises No. (e.g Premises No. 20-085)
+
+Note: The word “Number” is abbreviated as “No.” in India and therefore most 
+unit types follow “No.” in Indian addresses.
+
+-------------------------------------------------------------------------------
+2.2. Street Number
+-------------------------------------------------------------------------------
+Street number is a unique designator used to locate a POI or Address on a 
+particular Street or within a Sub locality. For the Indian locale, Street number, 
+Building Name, House name or Building number in a Housing Community name are all 
+indicated using the Street Number checkbox for rating purposes.
+
+| Street Number Type | Official address | Description | Mandatory in POI address? |
+| :--- | :--- | :--- | :--- |
+| Street Number | **Global Hospitals, 35**, Dr. E, Dr ErneBorges Rd, opp. Shirodkar High School, Parel, Mumbai, Maharashtra 400012, India | This is a unique number listed in an address and marked as Street Number for the purpose of rating | Yes, If applicable |
+| Building Name | **Big Bazaar, Ahmedabad City Mall**, New Cotton Mills Compound, Outside Raipur Gate, Opp. Arya Sewa Samaj Hall, Kankaria Road, Ahmedabad, Gujarat | This is a Building Name listed in the address. Building names are marked as "Street Number" for the purpose of rating | Yes, If applicable |
+| Housing Complex (Refer to section 1.2.1) | **Axis Bank**, Plot No 75/2, **Building No Y, Sacred Heart Town**, 2B, Wanwadi, Pune, Maharashtra 411040 | A complex with multiple buildings also have POIs located inside the community/complex. Both, Building No. Y and Sacred Heart town have to be correct to rate street number as correct. **Components in Rating:** Building Y = Street Number, Sacred Heart Town = Other | Yes, If applicable |
+| House Name | **Gour Kunj Bungalow**, Shivaji Nagar, Juhu Tara Road, Near Hotel Atlantic, Santacruz (West), Mumbai 400049 | House Name listed in the address (Mostly applicable for Residential Individual Family Homes) | Yes, If applicable |
+| **Special case** | | | |
+| Combination of Unit number & Street number | **Sree Kanya Cinema Theatre, 43-9-175**, Railway New Colony Rd, beside Ramalayam, Dondaparithy, Visakhapatnam, 530016, Andhra Pradesh, India | Number "43-9-175" is a combination of street number and unit number Format is (43 is ward no, 9 is street no, 175 is house no). This number is considered as Street number for purpose of rating. **Rating for this result:** Incorrect if Street Number: 43-9-175 is incorrect or missing | Yes, If any element out of this number is incorrect or missing, it should be marked as incorrect for Street number |
+
+-------------------------------------------------------------------------------
+2.3. Street Name
+-------------------------------------------------------------------------------
+Street Name type results: Mandatory components for Street type results can be 
+found in Table 1.4. Street results can be Local Streets connecting Sub 
+localities or Highways connecting Cities and/or States.
+
+Street name in POI results: Street name is Mandatory (if applicable), which is 
+if listed in official address of a POI or verified using consensus in the 
+absence of official address.
+
+Examples:
+
+| Result type | Result Address | Description | Mandatory in POI address? |
+| :--- | :--- | :--- | :--- |
+| Local Street | **Barakhamba Road**, Connaught Place, New Delhi, Delhi, India. <br><br> **Dakshin Marg**, Chandigarh (Union Territory), India | Roads located in cities connecting sub localities | Yes, if applicable |
+
+
+===============================================================================
+2.4. SUB LOCALITIES
+===============================================================================
+
+Sub localities are common in the Indian address system and are important because 
+often times Street name is not listed in an address and two levels of Sub 
+localities are used instead. Refer to Section 1 ‘Address system in India’ 
+(Subset System).
+
+There are two types of Sub localities, Sub locality 1 and Sub locality 2.
+
+• Sub locality 2 is a sub division of Sub locality 1. It is listed after 
+  Street and before Sub locality 1 in the address hierarchy. There are many 
+  types of Sub locality 2 commonly seen in Indian addresses, below are some 
+  examples which were observed to be Sub locality 2 in most cases:
+  - Colony
+  - Nagar
+  - Phase
+  - Sector
+  - Any other name
+
+• Sub locality 1 has a specific name most of times, however sometimes Nagar, 
+  Colony can also be Sub locality 1. The placement of the territory in the 
+  address hierarchy will determine the whether it is Sub locality 1 or Sub 
+  locality 2. For e.g J.P. Nagar, Bengaluru is Sub locality 1 as it is listed 
+  just before the Locality.
+
+-------------------------------------------------------------------------------
+Sub locality type results
+-------------------------------------------------------------------------------
+Mandatory components for Sub locality type results are listed in the table in 
+section 1.4.
+
+Sub locality queries and results
+If the query is for a Sub locality 2 and result has incorrect or missing Sub 
+locality 1, then mark this element as incorrect in address. Address rating will 
+be incorrect Sub locality plus other elements as applicable. 
+
+Example:
+Query: DLF City Phase 3
+Result Address: DLF City Phase 3, Gurugram, 122002, Haryana, India
+Explanation: In this case query is for Sub locality 2 and the result Mandatory 
+Component expectations are Sub locality 2, Sub locality 1 (if applicable), 
+Locality, State. Based on consensus in address verification, it can be 
+concluded that Sub locality 1 “Sector 24” is missing in the result address. 
+Therefore mark as incorrect for missing component “Sub locality” or “Country 
+specific” (as applicable in the rating interface).
+
+Sub localities listed in POI results
+It is important to note that If there are two or more sub localities present in 
+any official address of a POI, before Sub locality 1, and only one out of the 
+two is present in the result address, DO NOT mark the result address as incorrect 
+for missing Sub locality. 
+Mandatory components in rating: Sub locality 2, Sub locality 1, Locality, State
+
+Example:
+Official address of POI: Plot No: 20, Transit Camp, Rajiv Gandhi Nagar, Dharavi, 
+Mumbai, Maharashtra 400017, India
+Result address: Transit Camp, Dharavi, Mumbai, 400017 Maharashtra, India
+Explanation: There are two Sub locality 2 components before Sub locality 1 in 
+the official address, one of which matches the result address and is correct 
+therefore the address will be marked correct for Sub Locality. More examples of 
+similar cases are listed in Section 5.7.
+
+-------------------------------------------------------------------------------
+Examples of Sub localities
+-------------------------------------------------------------------------------
+
+| Address Type | Example | Description | Mandatory in POI address? |
+| :--- | :--- | :--- | :--- |
+| **Sub locality 2:**<br>• Colony<br>• Phase<br>• Sector<br>• Any Other name | S S Roy Colony, Agarpara Kolkata, West Bengal 700109<br><br>K P H B Phase 1, Kukatpally, Hyderabad, Telangana<br><br>Sector 3, Chedda NagarMumbai, Maharashtra 400089<br><br>Lourdupuram, Kattupakkam, Chennai, Tamil Nadu 600077 | These types of sub localities are sub division of sub locality 1. They are often used in the absence of a Street name. | Yes, if they are listed on the official website of a POI and in the absence of a Street name.<br><br>**Check Box in the rating interface:** Country Specific |
+| **Sub locality 1** | Koramangala, Bengaluru Karnataka<br><br>Kothrud, Pune, Maharashtra<br><br>J.P. Nagar, Bengaluru Karnataka | Sub locality 1 is a subdivision of locality and appears just before the Locality in the Indian address. In the examples, Koramangala is a Sub district of Locality Bangalore. Kothrud is a Sub district of Locality Pune. | POI & residential addresses: Yes<br><br>**Check Box in the rating interface:** Country Specific |
+
+===============================================================================
+2.5. BLOCK NUMBERS
+===============================================================================
+
+| Check Box for Block Type in the Rating System | Example | Description | Mandatory? |
+| :--- | :--- | :--- | :--- |
+| **Unit Number:**<br>Block no.20 | **Graffiti Pvt Ltd.**<br>**Block no. 20,** Magnet Corporate Park, Behind Intas Building, SG Highway, Ahmedabad – 380054, INDIA | In this example Block number is individual unit in Magnet Corporate Park and therefore treated as a Unit Number | Yes, if listed on the official website |
+| **Street Number:**<br>Block No. 11 | **Icons**<br>**Block No-11,** Shop No-2, Mandina Masjid,90 Feet Road Dharavi, Mumbai, Maharashtra 400017 India | In this example Block Number is a Street number because there is a unit number (Shop No 2) specified on this street. | Yes, if listed on the official website |
+| **Country Specific:**<br>Sublocality 2 | **Sree Ladies Hostel**<br>13th Street, 4th main road, **Block R**, Anna Nagar, Chennai, Tamil Nadu 600040 | Block R is a Sub division of Anna Nagar (Sub locality 1) and therefore classified as Sub locality 2 | Yes, if listed on the official website |
+
+More rating examples for block number are listed in section 5.8.
+
+===============================================================================
+2.6. LOCALITY, STATE AND COUNTRY
+===============================================================================
+
+Locality, State and Country type results:
+Mandatory components for all these types of results are listed in the table in 
+section 1.4.
+
+Locality, State and Country type in POI Results: 
+Locality State and Country are mandatory in all POI addresses.
+
+===============================================================================
+4.2. NO STREET NUMBER IN THE OFFICIAL ADDRESS
+===============================================================================
+
+Street number is not always present in the Indian address system. Often times, 
+Street Number are replaced by Unit numbers. If Street number is not present Unit 
+number is a mandatory component to locate the POI in Urban areas. These components 
+are mandatory if applicable in Rural area POIs.
+
+-------------------------------------------------------------------------------
+Example 1: Missing Mandatory Components
+-------------------------------------------------------------------------------
+*   **Official Source Address:** Agromech, B-7, Industrial Estate, Sanath Nagar Rd, near Little Scholar School, Sanath Nagar, Hyderabad, Telangana 500018
+*   **Result Address:** Agromech Industries, Industrial Estate, Near Sanathnagar Police Station, Sanath Nagar, Hyderabad, Telangana 500018 India
+*   **Explanation:** In this example, Street number is not applicable. After initial review of descriptive address components the official address & result addresses, 2 mandatory components are missing and therefore Incorrect. Industrial estate is listed as "Other" for the purpose of rating. All above street components are present and match the official source.
+*   **Final Rating:** Incorrect (Unit Number, Street Name)
+
+-------------------------------------------------------------------------------
+Example 2: Formatting Issues
+-------------------------------------------------------------------------------
+*   **Official Source Address:** KFC, Plot No 38, UA Bangalow Road, Kamla Nagar, New Delhi, Delhi, 110007
+*   **Result Address:** KFC, Plot # 38 UA, Bangalow Road, Kamla Nagar, New Delhi, Delhi, 110007
+*   **Explanation:** In this example, Street number is not applicable. After initial review of descriptive address components, the address has all the mandatory components but the Unit number and Street name have formatting issues. All above street components are present and match the official source.
+*   **Final Rating:** Incorrect (Formatting issue)
+
+===============================================================================
+4.3. RATING VARIATIONS OF 'STREET NUMBER'
+===============================================================================
+
+-------------------------------------------------------------------------------
+Example 1: Street Number - Building Name example
+-------------------------------------------------------------------------------
+*   **Official Source Address:** Zenith Hospital, Parth Business Plaza, Mith Chowky, Malad West, Mumbai – 400064, Maharashtra.
+*   **Result Address:** Zenith Hospital, Malad West, Mumbai – 400064, Maharashtra.
+*   **Explanation:** After initial review of the official address & result addresses, two descriptive address components are missing and marked as incorrect. Parth business plaza is the name of the building and therefore marked as Incorrect Street Number. Sub locality 2 Mithi Chowy is missing. All above street components are present and match the official source.
+*   **Final Rating:** Incorrect (Street Number, Country Specific)
+
+-------------------------------------------------------------------------------
+Example 2: Street Number - POI Located inside a Commercial/Housing Complex (Section 1.2.1)
+-------------------------------------------------------------------------------
+*   **Official Source Address:** Starbucks, Building 9, Ground Floor, Raheja Mindspace, HITEC City, Madhapur, Hyderabad - Telangana 500081
+*   **Result Address:** Starbucks, Building 9, Ground Floor, HITEC City, Madhapur, Hyderabad, Telangana 500081, India
+*   **Explanation:** The only element that is missing is "Raheja Mindspace" which is a commercial complex and marked as incorrect "Other" for the purpose of rating. All above street components are present and match the official source.
+*   **Final Rating:** Incorrect (Other)
+
+===============================================================================
+4.4. MULTIPLE STREET NUMBERS LISTED IN OFFICIAL ADDRESS OR RESULT ADDRESS
+===============================================================================
+
+Sometimes, there are more than one Street numbers listed in the official address 
+or results address of a POI.
+
+The following chart and example will help in rating:
+
+| Number of Street numbers listed in Result address | Matches the Official address? | Rating |
+| :--- | :--- | :--- |
+| Multiple listed | Yes, both match | Correct - Street number |
+| Multiple listed | Multiple Listed - No, any one of the two do not match official address | Incorrect - Street number |
+| Multiple listed | Only one listed - it matches, do not verify the other | Correct - Street number |
+| Multiple listed | None of them match official address | Incorrect - Street number |
+| One listed | Multiple listed - one of them matches | Correct - Street number |
+| None listed in the result address | n/a | Incorrect - Street number |
+
+
+===============================================================================
+4.9. DUPLICATE ADDRESS COMPONENTS
+===============================================================================
+
+Based on the Global guidelines section 7.5 (other issue) duplicate components in the address have to be rated as incorrect (other), however in India, there are some instances where the name of a Sub locality 1 or locality is same as the name of a State/Union territory and therefore they are listed twice in the address. 
+In such cases, they should be rated as Correct if they can be verified at the official India postal website.
+
+For e.g. Chandigarh is a union territory (equivalent to state for rating purpose) as well as a City (locality) in Chandigarh and other States. The best way to check the address accuracy is to verify Sub locality 1 and Locality using the Postal code.
+
+Based on the image from the official postal service below, the address will be as follows:
+*   First Case: Sector 22, Chandigarh, 160022, Chandigarh, India - Has duplicate components which can be verified as correct (Two components Locality, State).
+*   Second Case: Sector 21 Chandigarh, 160022, Punjab, India - No Duplicate components (Two components Locality, State).
+
+Note: Only rate the duplicate components as correct if they can be verified at official postal service website.
+
+===============================================================================
+4.10. INSUFFICIENT COMPONENTS IN OFFICIAL ADDRESS
+===============================================================================
+
+Sometimes the official address has insufficient components listed. The result address may or may not match the official address. In such cases if the POI is located in urban area, use table 3.1 and table 3.2 to verify all the mandatory address components (Section 2.1) present in result address.
+
+-------------------------------------------------------------------------------
+Example 1: Missing Mandatory Component in Result
+-------------------------------------------------------------------------------
+*   **Official Source Address:** HDFC Bank, Booth No 10, Ground Floor, Sector 22D, Chandigarh - 160022.
+*   **Result Address:** HDFC Bank, Sector 22D, Chandigarh, 160022, Chandigarh, India.
+*   **Final Rating:** Incorrect (Unit Number).
+*   **Explanation:** 
+    *   Unit number is missing marked as incorrect. 
+    *   None other listed therefore move to next set of components.
+    *   Locality is not listed in the official address but listed in result address and can be verified at Govt. Geo website or India Post.
+
+-------------------------------------------------------------------------------
+Example 2: Missing Mandatory Components in Both (But Matching)
+-------------------------------------------------------------------------------
+*   **Official Source Address:** Fortune Park, Opposite Gujarat College, Ellis Bridge, Ahmedabad - 380006, Gujarat.
+*   **Result Address:** Fortune Park, Opposite Gujarat College, Ellis Bridge, Ahmedabad, Gujarat 380006, India.
+*   **Final Rating:** Correct.
+*   **Explanation:** In this case the mandatory components are missing in official and result address but they both match therefore this address is rated as correct.
+
+===============================================================================
+4.13. CHANGES IN THE NAME OF SUB LOCALITY, LOCALITY OR STATE
+===============================================================================
+
+Government of India can change the names of States, Sub localities, Localities or add new States, Union territories. The rating in such cases should always be based on the most updated name even though the official website suggests the older name of a city or state.
+
+Some examples of locality name changes (In all examples use later as official for the purposes of rating):
+*   Gurgaon to Gurugram
+*   Bangalore to Bengaluru
+*   Bombay to Mumbai
+*   Calcutta to Kolkata
+*   Madras to Chennai
+*   Cochin to Kochi
+*   Pondicherry to Puducherry
+
+Recent example of new State added: 
+Andhra Pradesh was divided into two states, Telangana and a residual Andhra Pradesh as of 2010.
+
+-------------------------------------------------------------------------------
+Example: Rating a Name Change
+-------------------------------------------------------------------------------
+*   **Official Address:** HDFC Bank, No 24/3 & 51, Kasturba Road, MG Road, Bengaluru - 560001.
+*   **Result Address:** HDFC Bank, 24/3, 51, Kasturba Rd, MG Rd, Bangalore, Karnataka 560001, India.
+*   **Rating:** Address Accuracy -> Incorrect: locality.
+*   **Explanation:** The official name of the locality is Bengaluru and the result address lists the old name, therefore marked as incorrect.
+
+===============================================================================
+4.16. SERVICE LEVEL MISMATCH - BANKS AND ATMS
+===============================================================================
+
+This section highlights a slightly different approach than section 5.19 in Global guidelines to rate Banks and ATMs. This is to align with the user expectation owing to the difference between the services provided by Banks v/s ATM.
+
+Stand alone ATM POIs in India are small rooms (100 Sq ft. Approx.) with an ATM machine inside of it. Therefore, if the user query is for a certain Bank (For e.g. HDFC Bank, Bank of India etc) and we return Bank ATM it does not align with the user expectation because users in India frequently visit banks in person for transactions like withdrawals, deposits, pensions, loans etc.
+
+Thus the following rating example should be used as guidance for rating Relevance:
+
+| Query | Result | Ratings and Explanation |
+| :--- | :--- | :--- |
+| `[hdfc bank]` or `[bank]` | HDFC Bank | **Relevance:** Excellent<br><br>Any type of bank will be considered primary intent for this category or For specific bank query, any branch office of that bank, for e.g. HDFC Bank in this case is considered excellent.<br>Further demotions for both cases may apply depending on distance from the location intent. |
+| | HDFC Bank ATM | **Relevance:** Bad<br><br>For this type of category, the user intent is for bank offices or branches. An ATM would not provide the same level of service as a bank office, therefore this type of result would not satisfy the user intent. |
+
+
+===============================================================================
+4.17. RATING POI RESULTS IN RURAL AREAS
+===============================================================================
+
+POIs in rural areas (as defined in section 1.4.1) do not have an official 
+website in most cases. The only components which are mostly present in POI 
+addresses are Street name, Sub locality 1 (village name), Locality (District), 
+State, and Postal code. 
+
+Therefore, the only mandatory components in the case of a rural address are: 
+Sub locality 1, Locality, State, and Postal code.
+
+Apart from this, if there are any other components present in the result 
+address, verify them as correct based on a consensus between multiple sources.
+
+-------------------------------------------------------------------------------
+Mandatory Components Breakdown for Rural Areas
+-------------------------------------------------------------------------------
+• Locality/District/Taluka: Mandatory
+• State: Mandatory
+• Postal Code: Optional (but verify if it is listed)
+• Street name OR Sub locality 1 OR Sub locality 2: At least one of these is Mandatory
+• Unit Number / Street Number / Housing Community Name: Not Mandatory. However, 
+  rate them as missing if they are listed on the official website or can be 
+  verified using a consensus between other sources.
+
+-------------------------------------------------------------------------------
+Examples of Rating Rural Area Addresses
+-------------------------------------------------------------------------------
+
+Example 1
+---------
+Result Address: 
+Hotel Viewpoint
+MSH-8 Ajanta caves to Aurangabad Road, Balapur area
+Ajanta, Aurangabad, Maharashtra 431120, India
+
+Official Address (Govt. Geo website POI address):
+SH 8, Balapur, Sillod Subdistrict, Aurangabad District, near Hotel View Point, 
+Maharashtra MH, 431117, India
+
+Rating and Explanation:
+• Address Accuracy: Incorrect
+• Reason: Official website does not work, so we locate POI at other official 
+  sources. 
+  - Descriptive Address Components: All mandatory components match and are correct.
+  - Above Street Address Components: Sub locality 1 can be verified at India post 
+    website. However, the Postal Code is Incorrect (431120 vs 431117).
+
+Example 2
+---------
+Result Address: 
+DTDC Courier
+Bhuda Colony, Dhanbad, 826001, Jharkhand, India
+
+Official Address:
+DTDC Courier
+Rani Road, Bhuda, Near Guru Nanak College, PS Dhansar, Dhanbad Post and 
+dist. Dhanbad- Bhuda, Dhanbad- 826001
+
+Rating and Explanation:
+• Address Accuracy: Incorrect
+• Reason: 
+  - Descriptive Address Components: Unit/Street number not listed at any sources, 
+    therefore NOT marked. Street name (Rani Road) is missing and marked as incorrect.
+  - Above Street Address Components: Slight variation in Sub locality 1 is marked 
+    as correct. City and Postal code are verified as correct per official website. 
+    State can be verified at Govt. GEO Platform as correct. Extra components like 
+    PS Dhansar are not expected.
+
+Example 3
+---------
+Result Address: 
+Mukhya Insurance Office
+Harvanshpur, Azamgarh, 276001, Uttar Pradesh, India
+
+Official Address: 
+No official website. Govt GEO website: POI not found. Verify Above Street components.
+
+Rating and Explanation:
+• Address Accuracy: Correct
+• Reason: 
+  - Descriptive Address Components: None found in consensus, move to the next 
+    set of components.
+  - Above Street Address Components: Verified as correct at Govt. GEO website.
+
+===============================================================================
+5. ADDRESS EXPECTATIONS FOR TRANSIT, MONUMENTS, BEACHES & OTHER
+===============================================================================
+
+This section defines the expected address components that are mandatory for these 
+particular types of POIs in the Result address. In rating these POIs, even if 
+the official address has additional components like street number, postal code 
+etc., do NOT mark them as incorrect (missing) if they are not present in the 
+Result address.
+
+*Note: In the requirements below, "(as applicable)" means the component is only 
+required if it is listed on the official website or can be verified at multiple 
+sources.*
+
+-------------------------------------------------------------------------------
+Transit Intent POIs
+-------------------------------------------------------------------------------
+
+Airports
+• Mandatory Components: Sub-locality (as applicable), Locality, State
+• Description: Domestic or international airports.
+• Example: Pune Airport, Lohegaon, Pune, 411032, Maharashtra, India
+
+Train Stations (Suburban/Metro)
+• Mandatory Components: Sub locality, Locality, State
+• Description: Designated for transport within the city/locality.
+• Example: Preet Vihar Metro Station, Vikas Marg, Preet Vihar, New Delhi – 110092
+
+Train Stations (Inter State / IRCTC)
+• Mandatory Components: Locality, State
+• Description: Designated for trains traveling between two states or long distances.
+• Example: Ambala Cantonment Junction, Ambala Cantt, Haryana
+
+Train Stations (Both Suburban and Interstate)
+• Mandatory Components: Sub locality (as applicable), Locality, State
+• Description: Stations serving both interstate as well as suburban routes.
+• Example: Chhatrapati Shivaji Maharaj Terminus, Fort, Mumbai, Maharashtra 400001
+
+Bus Stop / Bus Stand / Bus Depot (Local)
+• Mandatory Components: Sub locality (as applicable), Locality, State
+• Description: Designated for public transport within the city. Sub locality 2 
+  should be listed only if available.
+• Example: Market Yard Depot, Market Yard, Gultekdi, Pune, Maharashtra 411037
+
+Bus Station / Bus Stand / Bus Depot (Intercity)
+• Mandatory Components: Sub locality, Locality, State
+• Description: Designated for intercity or state public transport.
+• Example: Central Bus Station, Pallavan Salai, Chennai, Tamil Nadu 600003
+
+-------------------------------------------------------------------------------
+Other POIs
+-------------------------------------------------------------------------------
+
+Monument & Fort
+• Mandatory Components: Sub locality 1 or 2 (as applicable), Locality, State
+• Description: Historical monuments in a city.
+• Example: Charminar, Charminar Rd, Char Kaman, Ghansi Bazaar, Hyderabad, Telangana
+
+Religious Places
+• Mandatory Components: Street Name OR Sub locality 2 OR Sub locality 1 (as applicable), Locality, State
+• Description: Temples, Mosques, Gurudwaras, Churches etc.
+• Example: Birla temple, Hill Fort Rd, Ambedkar Colony, Khairtabad, Hyderabad, Telangana
+
+Beaches
+• Mandatory Components: Locality, State
+• Example: Juhu Beach, Mumbai, Maharashtra, 400047
+
+Museums
+• Mandatory Components: Sub locality 1 or 2 (as applicable), Locality, State
+• Example: Salarjung Museum, Salar Jung Rd, Darulshifa, Hyderabad, Telangana
+
+Parks
+• Mandatory Components: Street Name OR Sub locality 2 OR Sub locality 1 (as applicable), Locality, State
+• Description: Parks in cities.
+• Example: Chhatrapati Sambhaji Maharaj garden, Jangli Maharaj road, Shivaji Nagar, Pune
+
+National Parks
+• Mandatory Components: Locality, State
+• Example: Gir national park, Bhuvatirath, Gujarat
+
+Police Station
+• Mandatory Components: Sub locality, Locality, State
+• Description: Local Police stations also known as Police chowki.
+• Example: Goregaon Police Station, Goregaon west, Mumbai, Maharashtra
